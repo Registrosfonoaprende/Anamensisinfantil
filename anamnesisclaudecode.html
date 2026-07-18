@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Anamnesis Infantil Pro · FonoAprende</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --t:#6BC5D2; --tl:#B5CBCD; --tp:#EAF0F0; --t-rgb:107,197,210;
+  --l:#C0AADC; --ll:#D8C8F0; --lp:#EEE8F8; --l-rgb:192,170,220;
+  --mint:#A8DCC8; --mintp:#E0F8EE; --peach:#F8D8B8; --rose:#F8D0DC;
+  --amber:#F5D264; --amberp:#FFF8E1; --red:#F19A9A; --redp:#FDEDED;
+  --w:#FFFFFF; --bg:#F9F8FC;
+  --tx:#38385A; --tm:#7A7A9C; --ts:#B8B8D0;
+  --glass:rgba(255,255,255,0.85); --bd:rgba(255,255,255,0.75);
+  --sh:0 4px 20px rgba(var(--l-rgb),0.14),0 1px 5px rgba(var(--t-rgb),0.08);
+  --shu:0 10px 36px rgba(var(--l-rgb),0.20),0 3px 10px rgba(var(--t-rgb),0.10);
+  --r1:10px;--r2:16px;--r3:22px;--r4:28px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --f:'Poppins',sans-serif;
+  --sb:270px;
+  --bg1:rgba(216,200,240,0.40); --bg2:rgba(181,203,205,0.40); --bg3:rgba(248,216,184,0.25);
+}
+body.theme-pink{
+  --t:#E195B2; --tl:#EFC0D6; --tp:#FBEDF3; --t-rgb:225,149,178;
+  --l:#CE93C8; --ll:#E8CCE4; --lp:#FAF0F8; --l-rgb:206,147,200;
+  --mint:#F3D6DE; --mintp:#FCF0F4; --peach:#F6D9B8; --rose:#E195B2;
+  --sh:0 4px 20px rgba(225,149,178,0.16),0 1px 5px rgba(206,147,200,0.09);
+  --shu:0 10px 36px rgba(225,149,178,0.24),0 3px 10px rgba(206,147,200,0.12);
+  --bg1:rgba(239,192,214,0.32); --bg2:rgba(206,147,200,0.22); --bg3:rgba(246,217,184,0.20);
+}
+body.theme-gold{
+  --t:#C9A227; --tl:#E5C74C; --tp:#FBF3DE; --t-rgb:201,162,39;
+  --l:#A98A4A; --ll:#D9C7A0; --lp:#F5EFDF; --l-rgb:169,138,74;
+  --mint:#E5D8A8; --mintp:#F8F4E6; --peach:#EFD9AE; --rose:#E5C74C;
+  --sh:0 4px 20px rgba(201,162,39,0.16),0 1px 5px rgba(169,138,74,0.09);
+  --shu:0 10px 36px rgba(201,162,39,0.22),0 3px 10px rgba(169,138,74,0.11);
+  --bg1:rgba(229,199,76,0.26); --bg2:rgba(169,138,74,0.20); --bg3:rgba(239,217,174,0.20);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17.5px;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:hidden;width:100%}
+body{font-family:var(--f);color:var(--tx);min-height:100vh;transition:background .3s var(--ease);background:
+  radial-gradient(1200px 600px at 100% -10%, var(--bg1), transparent),
+  radial-gradient(900px 500px at -10% 10%, var(--bg2), transparent),
+  radial-gradient(700px 500px at 50% 120%, var(--bg3), transparent),
+  var(--bg);}
+button,input,select,textarea{font-family:var(--f)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(var(--t-rgb),.25);border-radius:20px}
+#app{display:flex;min-height:100vh}
+.sb{
+  width:var(--sb);position:fixed;top:0;left:0;height:100vh;z-index:100;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(24px);
+  border-right:1px solid var(--bd);
+  display:flex;flex-direction:column;
+  box-shadow:2px 0 20px rgba(var(--t-rgb),.06);
+}
+.sb-logo{padding:26px 20px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(220,215,240,.5)}
+.sb-logo-badge{
+  height:68px;width:auto;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.sb-logo-badge img{height:100%;width:auto;display:block;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(56,56,90,.20))}
+.sb-logo-txt{line-height:1.2}
+.sb-logo-name{font-size:1.12rem;font-weight:800;color:var(--tx);letter-spacing:-.01em}
+.sb-logo-name b{color:var(--t)}
+.sb-logo-sub{font-size:.72rem;color:var(--tm);font-weight:500;margin-top:3px;letter-spacing:.02em}
+.sb-search{padding:16px 18px 10px}
+.sb-search input{
+  width:100%;padding:10px 14px;border:1.5px solid var(--bd);border-radius:var(--r2);
+  background:rgba(255,255,255,.8);font-size:.78rem;color:var(--tx);outline:none;transition:all .16s;
+}
+.sb-search input:focus{border-color:var(--tl);box-shadow:0 0 0 3px rgba(var(--t-rgb),.12);background:var(--w)}
+.sb-new{
+  margin:6px 18px 14px;padding:11px;border:none;border-radius:var(--r2);
+  background:linear-gradient(135deg,var(--t),var(--l));color:#fff;
+  font-weight:700;font-size:.80rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 4px 16px rgba(var(--t-rgb),.30);transition:all .18s var(--ease);
+}
+.sb-new:hover{transform:translateY(-1px);box-shadow:0 7px 22px rgba(var(--t-rgb),.40)}
+.sb-filter{display:flex;gap:6px;margin:14px 18px 10px}
+.sb-filter-btn{flex:1;padding:7px 4px;border-radius:var(--r1);border:1.5px solid var(--bd);background:rgba(255,255,255,.6);color:var(--tm);font-size:.64rem;font-weight:700;cursor:pointer;transition:all .14s;font-family:var(--f)}
+.sb-filter-btn:hover{background:var(--w)}
+.sb-filter-btn.active{background:var(--tp);border-color:var(--tl);color:var(--t)}
+.sb-count{padding:0 20px 8px;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ts);display:flex;justify-content:space-between}
+.theme-switch{margin:0 18px 14px;padding:9px 12px;border-radius:var(--r2);background:rgba(255,255,255,.6);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;transition:all .16s var(--ease)}
+.theme-switch:hover{background:var(--w);border-color:var(--tl)}
+.theme-switch-label{font-size:.68rem;font-weight:600;color:var(--tm);display:flex;align-items:center;gap:6px}
+.theme-dots{display:flex;gap:5px}
+.theme-dot{width:15px;height:15px;border-radius:50%;border:2px solid transparent;transition:all .16s}
+.theme-dot.teal{background:linear-gradient(135deg,#6BC5D2,#B5CBCD)}
+.theme-dot.pink{background:linear-gradient(135deg,#E195B2,#CE93C8)}
+.theme-dot.gold{background:linear-gradient(135deg,#C9A227,#E5C74C)}
+.theme-dot.active{border-color:var(--tx);transform:scale(1.15)}
+.ia-config-estado{font-size:.62rem;font-weight:700;color:var(--ts);background:rgba(184,184,208,.18);padding:2px 9px;border-radius:20px}
+.ia-config-estado.active{color:#3DAA78;background:#E4F8EE}
+.sb-list{flex:1;overflow-y:auto;padding:0 12px 12px}
+.p-card{
+  padding:11px 12px;border-radius:var(--r2);margin-bottom:6px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;border:1.5px solid transparent;transition:all .16s var(--ease);
+}
+.p-card:hover{background:var(--tp)}
+.p-card.on{background:var(--w);border-color:rgba(var(--t-rgb),.35);box-shadow:var(--sh)}
+.p-av{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.86rem;color:#fff;background:linear-gradient(135deg,var(--t),var(--l));
+}
+.p-info{flex:1;min-width:0}
+.p-name{font-size:.78rem;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sub{font-size:.62rem;color:var(--tm);margin-top:1px}
+.p-alert{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;box-shadow:0 0 0 3px var(--redp)}
+.sb-empty{padding:30px 22px;text-align:center;color:var(--ts);font-size:.72rem;line-height:1.6}
+.p-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.p-archive{width:22px;height:22px;border:none;background:transparent;color:var(--ts);cursor:pointer;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.72rem;opacity:0;transition:all .15s}
+.p-card:hover .p-archive{opacity:1}
+.p-archive:hover{background:var(--tp);color:var(--t)}
+.p-del{width:22px;height:22px;border:none;background:transparent;color:var(--ts);cursor:pointer;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:0;transition:all .15s}
+.p-card:hover .p-del{opacity:1}
+.p-del:hover{background:var(--redp);color:#C0554F}
+.p-del svg{width:13px;height:13px}
+.sb-foot{padding:14px 12px;border-top:1px solid rgba(220,215,240,.5);display:flex;gap:6px}
+.sb-foot button{
+  flex:1;padding:9px 4px;border-radius:var(--r1);border:1.5px solid var(--bd);background:rgba(255,255,255,.7);
+  font-size:.58rem;font-weight:600;color:var(--tm);cursor:pointer;transition:all .14s;display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.sb-foot button:hover{background:var(--w);border-color:var(--tl);color:var(--t)}
+.sb-foot svg{width:15px;height:15px}
+.main{flex:1;min-width:0;margin-left:var(--sb);display:flex;flex-direction:column;min-height:100vh;transition:margin-left .28s var(--ease)}
+.menu-toggle{display:none;background:rgba(255,255,255,.85);border:1.5px solid var(--bd);border-radius:var(--r1);width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.menu-toggle svg{width:18px;height:18px;color:var(--tx)}
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(56,56,90,.35);z-index:99}
+.sb-overlay.show{display:block}
+.topbar{
+  padding:22px 30px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:16px 20px;flex-wrap:wrap;
+}
+.tb-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 300px}
+.tb-av{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.15rem;color:#fff;background:linear-gradient(135deg,var(--t),var(--l));box-shadow:0 4px 14px rgba(var(--t-rgb),.32)}
+.tb-name{font-size:1.02rem;font-weight:700;color:var(--tx);white-space:nowrap}
+.tb-meta{font-size:.68rem;color:var(--tm);margin-top:2px}
+.tb-prog{display:flex;align-items:center;gap:8px;margin-top:6px}
+.prog-track{width:130px;height:6px;background:rgba(220,214,240,.5);border-radius:20px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--t),var(--l));border-radius:20px;transition:width .3s var(--ease);width:0%}
+.prog-pct{font-size:.62rem;font-weight:700;color:var(--t)}
+.autosave-txt{font-size:.60rem;font-weight:600;margin-left:8px;transition:color .2s}
+.autosave-txt.ok{color:#3DAA78}
+.autosave-txt.pending{color:var(--amber)}
+.tb-actions{display:flex;gap:9px;flex-wrap:wrap;flex:0 1 auto;justify-content:flex-end}
+.btn{
+  padding:10px 16px;border-radius:var(--r2);border:none;font-size:.80rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:7px;transition:all .16s var(--ease);white-space:nowrap;flex-shrink:0;
+}
+.btn svg{width:14px;height:14px}
+.btn-primary{background:linear-gradient(135deg,var(--t),var(--l));color:#fff;box-shadow:0 4px 14px rgba(var(--t-rgb),.30)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(var(--t-rgb),.40)}
+.btn-ghost{background:rgba(255,255,255,.75);border:1.5px solid var(--bd);color:var(--tm)}
+.btn-ghost:hover{background:var(--w);color:var(--t);border-color:var(--tl)}
+.btn-danger{background:var(--redp);color:#C0554F;border:1.5px solid rgba(241,154,154,.35)}
+.btn-danger:hover{background:#FBDADA}
+.tabs-wrap{position:relative}
+.tabs-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:34px;pointer-events:none;
+  background:linear-gradient(to right, transparent, var(--bg) 78%);
+}
+.tabs{display:flex;gap:3px;padding:14px 30px 0;overflow-x:auto;background:transparent;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none;height:0}
+.tab{
+  padding:9px 13px;border-radius:var(--r1) var(--r1) 0 0;border:none;background:transparent;
+  color:var(--tm);font-size:.69rem;font-weight:600;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:5px;transition:all .16s var(--ease);position:relative;bottom:-1px;flex-shrink:0;
+}
+.tab .em{font-size:.86rem}
+.tab:hover{color:var(--t);background:rgba(255,255,255,.5)}
+.tab.on{background:var(--glass);color:var(--t);box-shadow:0 -2px 10px rgba(var(--t-rgb),.08);border:1px solid var(--bd);border-bottom:1px solid var(--glass)}
+.page{flex:1;padding:26px 30px 190px;max-width:980px}
+.alert-banner{
+  background:linear-gradient(135deg,var(--amberp),#FFF0D0);border:1.5px solid rgba(245,180,60,.35);
+  border-radius:var(--r3);padding:18px 20px;margin-bottom:22px;box-shadow:var(--sh);display:none;
+}
+.alert-banner.show{display:block;animation:up .3s var(--ease)}
+.alert-title{font-size:.86rem;font-weight:800;color:#A6740A;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.alert-item{background:rgba(255,255,255,.7);padding:8px 13px;border-radius:var(--r1);margin-bottom:6px;font-size:.74rem;font-weight:600;color:#8B6914;border-left:3px solid var(--amber)}
+.alert-item:last-child{margin-bottom:0}
+.tab-content{display:none}
+.tab-content.on{display:block;animation:up .28s var(--ease)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.section{
+  background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:var(--r3);
+  padding:24px 26px;margin-bottom:18px;box-shadow:var(--sh);
+}
+.section-title{font-size:.82rem;font-weight:800;color:var(--t);text-transform:uppercase;letter-spacing:.09em;margin-bottom:18px;padding-bottom:12px;border-bottom:1.5px solid rgba(220,215,240,.6);display:flex;align-items:center;gap:8px}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:.76rem;font-weight:600;color:var(--tx);margin-bottom:7px}
+.hint{font-size:.63rem;color:var(--tm);font-weight:400;font-style:italic;margin-left:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.row2{grid-template-columns:1fr}}
+input[type=text],input[type=date],input[type=tel],input[type=email],select,textarea{
+  width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:var(--r1);
+  font-size:.78rem;color:var(--tx);background:rgba(255,255,255,.85);transition:all .16s var(--ease);outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--tl);background:var(--w);box-shadow:0 0 0 3px rgba(var(--t-rgb),.13)}
+input[readonly]{background:rgba(255,255,255,.45);color:var(--tm);font-weight:600;border-style:dashed;border-color:var(--bd)}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{
+  padding:8px 14px;border:1.5px solid var(--bd);border-radius:20px;background:rgba(255,255,255,.75);
+  font-size:.72rem;font-weight:500;color:var(--tm);cursor:pointer;transition:all .15s var(--ease);
+  display:flex;align-items:center;gap:6px;user-select:none;
+}
+.opt:hover{border-color:var(--tl);color:var(--t);background:var(--w)}
+.opt input{width:0;height:0;opacity:0;position:absolute}
+.opt.checked{background:linear-gradient(135deg,rgba(var(--t-rgb),.18),rgba(var(--l-rgb),.14));border-color:var(--t);color:var(--tx);font-weight:700}
+.opt.warn.checked{background:linear-gradient(135deg,var(--amberp),#FFE9B8);border-color:var(--amber);color:#8B6914}
+.btn-warn{background:linear-gradient(135deg,var(--amber),#F0B93D);color:#5c4300}
+.btn-warn:hover{filter:brightness(1.05)}
+.hito{background:rgba(255,255,255,.55);border-radius:var(--r2);padding:16px 18px;margin-bottom:14px;border-left:4px solid var(--t)}
+.scale-list{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.scale-item{
+  display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:var(--r1);
+  background:rgba(255,255,255,.6);border:1.5px solid transparent;cursor:pointer;transition:all .14s var(--ease);
+}
+.scale-item:hover{background:var(--w);border-color:var(--bd)}
+.scale-item input{margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--t);cursor:pointer}
+.scale-item span{font-size:.74rem;color:var(--tx);line-height:1.5;cursor:pointer}
+.scale-item span b{font-weight:700}
+.scale-age{font-size:.62rem;color:var(--t);font-weight:700;background:var(--tp);padding:1px 7px;border-radius:20px;margin-left:2px}
+.tar-section{padding:18px 20px}
+.tar-disabled{opacity:.35;pointer-events:none;filter:grayscale(.4)}
+.tar-table-wrap{overflow-x:auto;border-radius:var(--r2)}
+.tar-table{width:100%;border-collapse:collapse;font-size:.72rem;min-width:640px}
+.tar-table thead{background:linear-gradient(135deg,var(--t),var(--l));color:#fff}
+.tar-table th{padding:9px 10px;text-align:left;font-weight:700;font-size:.68rem;white-space:nowrap}
+.tar-table td{padding:7px 10px;border-bottom:1px solid rgba(220,215,240,.5);vertical-align:middle}
+.tar-table tbody tr:hover{background:rgba(255,255,255,.55)}
+.tar-phoneme-row{background:var(--tp)}
+.tar-phoneme-row td{padding:8px 10px;border-bottom:1.5px solid var(--tl)}
+.tar-phoneme-label{font-weight:800;color:var(--t);font-size:.86rem}
+.tar-badge{margin-left:10px;font-size:.62rem;font-weight:700;padding:2px 9px;border-radius:20px}
+.tar-badge-ok{background:#E4F8EE;color:#3DAA78}
+.tar-badge-desarrollo{background:#EAF2FB;color:#3B6FB0}
+.tar-badge-neutro{background:rgba(255,255,255,.7);color:var(--tm)}
+.tar-palabra{font-weight:600;color:var(--tx);white-space:nowrap}
+.tar-pos{color:var(--tm);font-size:.66rem;font-style:italic;white-space:nowrap}
+.tar-input{width:100%;min-width:100px;padding:6px 8px;border:1.5px solid var(--bd);border-radius:8px;font-size:.72rem;background:rgba(255,255,255,.8)}
+.tar-input:focus{outline:none;border-color:var(--tl);background:var(--w)}
+.tar-input:disabled{background:rgba(228,248,238,.5);color:#3DAA78}
+.tar-correcto{text-align:center}
+.tar-correcto input{width:18px;height:18px;accent-color:#3DAA78;cursor:pointer}
+.tar-errores{display:flex;gap:6px;flex-wrap:wrap;transition:opacity .15s}
+.tar-errores.tar-err-off{opacity:.30;pointer-events:none}
+.tar-err-chip{display:flex;align-items:center;gap:3px;font-size:.62rem;color:var(--tm);white-space:nowrap;cursor:pointer}
+.tar-err-chip input{width:13px;height:13px;cursor:pointer}
+.scale-item.checked{background:var(--tp);border-color:var(--tl)}
+.hito:last-child{margin-bottom:0}
+.hito-title{font-weight:700;color:var(--tx);font-size:.80rem;margin-bottom:10px}
+.hito-notes{margin-top:12px}
+.hito-notes label{font-size:.68rem;color:var(--tm);font-weight:500}
+.hito-notes textarea{min-height:56px;font-size:.72rem;margin-top:5px}
+.nav-btns{display:flex;justify-content:space-between;margin-top:22px}
+.nav-btn{padding:10px 20px;border-radius:var(--r2);border:1.5px solid var(--bd);background:rgba(255,255,255,.8);color:var(--t);font-weight:700;font-size:.76rem;cursor:pointer;transition:all .16s var(--ease)}
+.nav-btn:hover{background:var(--w);box-shadow:var(--sh)}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.nav-btn.primary{background:linear-gradient(135deg,var(--t),var(--l));color:#fff;border:none;box-shadow:0 4px 14px rgba(var(--t-rgb),.30)}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 30px;text-align:center}
+.empty-state svg{width:90px;height:90px;opacity:.5;margin-bottom:18px}
+.empty-state h2{font-size:1.15rem;color:var(--tx);margin-bottom:8px}
+.empty-state p{font-size:.82rem;color:var(--tm);max-width:340px;line-height:1.6;margin-bottom:20px}
+.toast{position:fixed;bottom:24px;left:24px;background:var(--tx);color:#fff;padding:13px 20px;border-radius:var(--r2);font-size:.78rem;font-weight:600;box-shadow:0 8px 28px rgba(56,56,90,.35);z-index:999;display:flex;align-items:center;gap:9px;opacity:0;transform:translateY(10px);transition:all .25s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.ok{background:linear-gradient(135deg,#3DAA78,#5DC8A0)}
+.toast.err{background:linear-gradient(135deg,#D9534F,#E88784)}
+.modal-bg{position:fixed;inset:0;background:rgba(56,56,90,.35);backdrop-filter:blur(3px);z-index:2000;display:none;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--w);border-radius:var(--r3);padding:26px;max-width:360px;width:90%;box-shadow:0 20px 60px rgba(56,56,90,.25)}
+.modal h3{font-size:.94rem;color:var(--tx);margin-bottom:8px}
+.modal p{font-size:.76rem;color:var(--tm);line-height:1.55;margin-bottom:18px}
+.modal .row{display:flex;gap:10px}
+.modal .row button{flex:1}
+.modal-guia{max-width:400px;text-align:left}
+.modal-guia h3{text-align:center;margin-bottom:4px}
+.guia-logo{display:flex;justify-content:center;margin-bottom:6px}
+.guia-logo img{width:56px;height:56px;object-fit:contain}
+.guia-sub{text-align:center;margin-bottom:16px!important}
+.guia-item{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.guia-ico{font-size:1.15rem;flex-shrink:0;margin-top:1px}
+.guia-item div{font-size:.74rem;color:var(--tm);line-height:1.5}
+.guia-item b{color:var(--tx)}
+.werni-float{position:fixed;bottom:26px;right:26px;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.werni-btn{width:62px;height:62px;border-radius:50%;background:var(--w);border:2.5px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(var(--t-rgb),.32);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px;transition:all .2s var(--ease);animation:werniFloat 3.6s ease-in-out infinite}
+.werni-btn:hover{transform:scale(1.08)}
+.werni-btn img{width:100%;height:100%;object-fit:contain}
+@keyframes werniFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.werni-panel{
+  width:300px;max-width:calc(100vw - 52px);max-height:60vh;overflow-y:auto;background:var(--w);border-radius:var(--r3);
+  box-shadow:0 16px 44px rgba(56,56,90,.22);border:1px solid var(--bd);padding:16px;
+  opacity:0;pointer-events:none;transform:translateY(10px) scale(.96);transition:all .2s var(--ease);transform-origin:bottom right;
+}
+.werni-panel.show{opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
+.werni-panel-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.werni-panel-hd img{width:26px;height:26px;object-fit:contain;flex-shrink:0}
+.werni-panel-hd b{font-size:.84rem;color:var(--t);display:block}
+.werni-sub{font-size:.62rem;color:var(--tm);font-weight:500;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.werni-close{margin-left:auto;background:none;border:none;font-size:.95rem;color:var(--ts);cursor:pointer;line-height:1;flex-shrink:0}
+.werni-disclaimer{font-size:.62rem;color:var(--tm);background:var(--tp);border-radius:var(--r1);padding:8px 10px;margin-bottom:10px;line-height:1.5}
+.werni-tip{font-size:.73rem;color:var(--tx);line-height:1.55;background:rgba(255,255,255,.65);border-left:3px solid var(--t);border-radius:8px;padding:9px 11px;margin-bottom:8px}
+.werni-tip-urgent{background:var(--amberp);border-left-color:var(--amber);color:#8B6914;font-weight:600}
+.werni-tip:last-child{margin-bottom:0}
+.werni-refresh{width:100%;margin-top:9px;padding:8px;border-radius:var(--r1);border:1.5px solid var(--bd);background:rgba(255,255,255,.7);color:var(--t);font-weight:700;font-size:.70rem;cursor:pointer}
+.werni-refresh:hover{background:var(--tp)}
+.werni-ia-block{margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--bd)}
+.werni-ia-btn{background:linear-gradient(135deg,var(--t),var(--l));color:#fff;border:none;font-weight:700}
+.werni-ia-btn:hover{opacity:.92;background:linear-gradient(135deg,var(--t),var(--l))}
+.werni-ia-btn:disabled{opacity:.6;cursor:wait}
+.werni-tip-ia{background:rgba(var(--t-rgb),.08);border-left:3px solid var(--t);white-space:pre-line}
+.ia-btn{margin-top:7px;padding:6px 13px;border-radius:20px;border:1.5px dashed var(--tl);background:var(--tp);color:var(--t);font-size:.66rem;font-weight:700;cursor:pointer;transition:all .15s var(--ease);display:inline-flex;align-items:center;gap:5px}
+.ia-btn:hover{background:var(--w);border-style:solid}
+.ia-btn:disabled{opacity:.6;cursor:wait}
+.print-report{display:none}
+@media print{
+  body>*:not(.print-report){display:none!important}
+  .print-report{display:block!important;max-width:100%;margin:0;padding:0;font-size:11pt;line-height:1.55;background:#fff}
+  .p-header{background:linear-gradient(135deg,#6BC5D2,#C0AADC);-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#fff;padding:24px 30px;border-radius:14px;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+  .p-header h1{font-size:17pt;margin-bottom:3px}
+  .p-header .sub{font-size:9.5pt;opacity:.95}
+  .p-header-date{margin-left:auto;font-size:9pt;opacity:.92;text-align:right;text-transform:capitalize;flex-shrink:0}
+  .p-alert{background:#FFF3D6;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-left:4px solid #E8A33D;padding:14px 16px;margin-bottom:20px;border-radius:8px}
+  .p-alert-title{color:#8B6914;font-weight:700;margin-bottom:8px}
+  .p-alert-item{color:#8B6914;margin-bottom:4px;padding-left:16px;position:relative;font-size:10pt}
+  .p-alert-item:before{content:"•";position:absolute;left:0}
+  .p-section{margin-bottom:20px;page-break-inside:avoid}
+  .p-section-title{color:#6BC5D2;font-size:12.5pt;font-weight:700;margin-bottom:10px;padding-bottom:5px;border-bottom:1.5px solid #E8D4F0}
+  .p-sub{margin-left:12px;margin-bottom:10px}
+  .p-sub-title{color:#7A7A9C;font-size:10.5pt;font-weight:600;margin-bottom:4px}
+  .p-fval{color:#38385A}
+  .p-flabel{font-weight:600;color:#38385A}
+  .p-footer{margin-top:30px;padding-top:16px;border-top:1.5px solid #eee;text-align:center;color:#6BC5D2;font-weight:700;font-size:9pt}
+  .p-confid{color:#999;font-weight:500;font-size:7.5pt;margin-top:8px;text-transform:uppercase;letter-spacing:.04em}
+  @page{size:letter;margin:1.6cm}
+}
+@media(max-width:900px){
+  .sb{transform:translateX(-100%);transition:transform .28s var(--ease)}
+  .sb.open{transform:translateX(0);box-shadow:6px 0 30px rgba(56,56,90,.20)}
+  .main{margin-left:0}
+  .menu-toggle{display:flex}
+  .page{padding-left:20px;padding-right:20px;padding-bottom:190px}
+  .topbar,.tabs{padding-left:20px;padding-right:20px}
+  .werni-float{bottom:16px;right:16px}
+  .werni-btn{width:52px;height:52px}
+}
+@media(max-width:520px){
+  .row2{grid-template-columns:1fr}
+  .tb-actions .btn span{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside class="sb">
+    <div class="sb-logo">
+      <div class="sb-logo-badge">
+        <img src="data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><circle cx="30" cy="30" r="28" fill="%236BC5D2"/><text x="30" y="38" font-size="26" text-anchor="middle" fill="white" font-family="sans-serif">FA</text></svg>" alt="FonoAprende"/>
+      </div>
+      <div class="sb-logo-txt">
+        <div class="sb-logo-name">Fono<b>Aprende</b></div>
+        <div class="sb-logo-sub">Anamnesis Infantil Pro</div>
+      </div>
+    </div>
+    <div class="sb-search">
+      <input type="text" id="buscarPaciente" placeholder="🔍 Buscar paciente..." oninput="renderLista()"/>
+    </div>
+    <div class="theme-switch" onclick="toggleTema()" title="Cambiar estilo de color">
+      <span class="theme-switch-label" id="temaLabel">🎨 Estilo teal</span>
+      <div class="theme-dots">
+        <span class="theme-dot teal active" id="dotTeal"></span>
+        <span class="theme-dot pink" id="dotPink"></span>
+        <span class="theme-dot gold" id="dotGold"></span>
+      </div>
+    </div>
+    <div class="theme-switch" onclick="abrirConfigIA()" title="Configurar IA de Werni">
+      <span class="theme-switch-label">🔑 IA de Werni</span>
+      <span class="ia-config-estado" id="iaConfigEstado">No configurada</span>
+    </div>
+    <button class="sb-new" onclick="nuevaAnamnesis()">
+      <svg viewBox="0 0 256 256" fill="currentColor" width="15" height="15"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+      Nuevo paciente
+    </button>
+    <div class="sb-filter">
+      <button class="sb-filter-btn active" id="filtroActivos" onclick="cambiarFiltroLista('activos')">Activos</button>
+      <button class="sb-filter-btn" id="filtroArchivados" onclick="cambiarFiltroLista('archivados')">📦 Archivados</button>
+    </div>
+    <div class="sb-count"><span>Pacientes</span><span id="contadorPac">0</span></div>
+    <div class="sb-list" id="listaPacientes"></div>
+    <div class="sb-foot">
+      <button onclick="exportarBackup()" title="Exportar respaldo">
+        <svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,152v56a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V152a8,8,0,0,1,16,0v56H208V152a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V152a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></svg>
+        Exportar
+      </button>
+      <button onclick="document.getElementById('importFile').click()" title="Importar respaldo">
+        <svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,152v56a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V152a8,8,0,0,1,16,0v56H208V152a8,8,0,0,1,16,0ZM82.34,141.66,120,179.31V72a8,8,0,0,1,16,0V179.31l37.66-37.65a8,8,0,0,1,11.32,11.32l-51.32,51.31a8,8,0,0,1-11.32,0L71,153A8,8,0,0,1,82.34,141.66Z"/></svg>
+        Importar
+      </button>
+      <button onclick="abrirGuia()" title="Ver guía de uso">
+        <svg viewBox="0 0 256 256" fill="currentColor"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.9c17.72-3.44,32-17.75,32-35.1C168,88.15,150.06,72,128,72Zm100,56A100,100,0,1,1,128,28,100.11,100.11,0,0,1,228,128Zm-16,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>
+        Ayuda
+      </button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarBackup(event)"/>
+    </div>
+  </aside>
+  <div class="sb-overlay" id="sbOverlay" onclick="toggleSidebar()"></div>
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="menu-toggle" onclick="toggleSidebar()" title="Menú de pacientes">
+          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Zm176,112H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+        </button>
+        <div class="tb-av" id="tbAv">🌱</div>
+        <div>
+          <div class="tb-name" id="tbNombre">¡Hola! 👋</div>
+          <div class="tb-meta" id="tbMeta">Crea tu primer paciente para comenzar</div>
+          <div class="tb-prog">
+            <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+            <span class="prog-pct" id="progPct">0%</span>
+            <span class="autosave-txt" id="autoguardadoTxt"></span>
+          </div>
+        </div>
+      </div>
+      <div class="tb-actions">
+        <button class="btn btn-ghost" onclick="imprimirInforme()">
+          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M214,64H196V40a16,16,0,0,0-16-16H76A16,16,0,0,0,60,40V64H42A22,22,0,0,0,20,86v80a14,14,0,0,0,14,14H60v32a16,16,0,0,0,16,16H180a16,16,0,0,0,16-16V180h26a14,14,0,0,0,14-14V86A22,22,0,0,0,214,64ZM76,40H180V64H76Zm104,172H76V160H180Zm40-46H196V152a8,8,0,0,0-8-8H68a8,8,0,0,0-8,8v14H34V86a6,6,0,0,1,6-6H214a6,6,0,0,1,6,6Z"/></svg>
+          <span>Imprimir</span>
+        </button>
+        <button class="btn btn-ghost" onclick="descargarInforme()">
+          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,152v56a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V152a8,8,0,0,1,16,0v56H208V152a8,8,0,0,1,16,0ZM82.34,141.66,120,179.31V72a8,8,0,0,1,16,0V179.31l37.66-37.65a8,8,0,0,1,11.32,11.32l-51.32,51.31a8,8,0,0,1-11.32,0L71,153A8,8,0,0,1,82.34,141.66Z"/></svg>
+          <span>Descargar</span>
+        </button>
+        <button class="btn btn-ghost" id="btnArchivar" onclick="archivarActual()" style="display:none">
+          <span>📦</span><span>Archivar</span>
+        </button>
+        <button class="btn btn-danger" id="btnEliminar" onclick="confirmarEliminar()" style="display:none">
+          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192Z"/></svg>
+          <span>Eliminar</span>
+        </button>
+        <button class="btn btn-primary" onclick="guardarPaciente()">
+          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,80,176,36.69A15.86,15.86,0,0,0,164.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V91.31A15.86,15.86,0,0,0,219.31,80ZM88,48h80V80H88Zm80,160H88V152h80Zm32,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H72V80a16,16,0,0,0,16,16h80a16,16,0,0,0,16-16V51.31l32,32Z"/></svg>
+          <span>Guardar</span>
+        </button>
+      </div>
+    </header>
+    <div class="tabs-wrap">
+    <nav class="tabs" id="tabsNav">
+      <button class="tab on" onclick="switchTab(0)"><span class="em">👤</span>Identificación</button>
+      <button class="tab" onclick="switchTab(1)"><span class="em">🤰</span>Perinatales</button>
+      <button class="tab" onclick="switchTab(2)"><span class="em">🚶</span>Motor</button>
+      <button class="tab" onclick="switchTab(3)"><span class="em">💬</span>Lenguaje</button>
+      <button class="tab" onclick="switchTab(4)"><span class="em">🍽️</span>Alimentación</button>
+      <button class="tab" onclick="switchTab(5)"><span class="em">🏥</span>Médicos</button>
+      <button class="tab" onclick="switchTab(6)"><span class="em">🤝</span>Social</button>
+      <button class="tab" onclick="switchTab(7)"><span class="em">🎒</span>Escolaridad</button>
+      <button class="tab" onclick="switchTab(8)"><span class="em">🗣️</span>TAR</button>
+      <button class="tab" onclick="switchTab(9)"><span class="em">📝</span>Conclusiones</button>
+    </nav>
+    </div>
+    <div class="page">
+      <div class="alert-banner" id="alertBanner">
+        <div class="alert-title">⚠️ Señales de alerta detectadas</div>
+        <div id="alertContent"></div>
+      </div>
+      <div class="tab-content on" id="tab-0">
+        <div class="section">
+          <div class="section-title">👤 Identificación del paciente</div>
+          <div class="field"><label for="nombrePaciente">Nombre completo</label><input type="text" id="nombrePaciente" placeholder="Nombre y apellido" oninput="onNombreChange()"></div>
+          <div class="row2">
+            <div class="field"><label for="rut">RUT</label><input type="text" id="rut" placeholder="12.345.678-9" oninput="tocar()"></div>
+            <div class="field"><label for="fechaNac">Fecha de nacimiento</label><input type="date" id="fechaNac" onchange="calcularEdad();tocar()"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="edadCalc">Edad <span class="hint">automática</span></label><input type="text" id="edadCalc" readonly placeholder="—"></div>
+            <div class="field"><label for="fechaEval">Fecha de evaluación</label><input type="date" id="fechaEval" oninput="tocar()"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="nombreResp">Adulto responsable</label><input type="text" id="nombreResp" placeholder="Nombre" oninput="tocar()"></div>
+            <div class="field"><label>Parentesco</label>
+              <select id="parentesco" onchange="tocar()">
+                <option value="">Seleccionar...</option>
+                <option>Madre</option><option>Padre</option><option>Abuela/o</option><option>Tía/o</option><option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="telefono">Teléfono</label><input type="tel" id="telefono" placeholder="+56 9 1234 5678" oninput="tocar()"></div>
+            <div class="field"><label for="emailFamilia">Email</label><input type="email" id="emailFamilia" placeholder="familia@email.com" oninput="tocar()"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="nombreEvaluador">Fonoaudiólogo/a evaluador/a</label><input type="text" id="nombreEvaluador" placeholder="Tu nombre profesional" oninput="tocar()"></div>
+            <div class="field"><label for="registroEvaluador">N° registro profesional</label><input type="text" id="registroEvaluador" placeholder="Opcional" oninput="tocar()"></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">🎯 Motivo de consulta</div>
+          <div class="field"><label>¿Por qué consultan? <span class="hint">con palabras del cuidador</span></label>
+            <textarea id="motivoConsulta" placeholder="Ej: 'No se le entiende lo que habla'..." oninput="tocar()"></textarea>
+            <button type="button" class="ia-btn" onclick="mejorarRedaccion('motivoConsulta','anamnesis',this)">✨ Redactar mejor</button>
+          </div>
+          <div class="field"><label>Derivado por</label>
+            <div class="opts" id="grp_derivacion">
+              <label class="opt"><input type="radio" name="derivacion" value="Pediatra">Pediatra</label>
+              <label class="opt"><input type="radio" name="derivacion" value="Neurólogo">Neurólogo</label>
+              <label class="opt"><input type="radio" name="derivacion" value="Educadora">Educadora</label>
+              <label class="opt"><input type="radio" name="derivacion" value="Familia">Familia</label>
+              <label class="opt"><input type="radio" name="derivacion" value="Otro">Otro</label>
+            </div>
+          </div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" disabled>← Anterior</button><button class="nav-btn primary" onclick="switchTab(1)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-1">
+        <div class="section">
+          <div class="section-title">🤰 Antecedentes prenatales y perinatales</div>
+          <div class="field"><label>Embarazo</label>
+            <div class="opts" id="grp_embarazo">
+              <label class="opt"><input type="radio" name="embarazo" value="Sin complicaciones">Sin complicaciones</label>
+              <label class="opt warn"><input type="radio" name="embarazo" value="Con complicaciones">Con complicaciones</label>
+            </div>
+          </div>
+          <div class="field"><label for="embDetalle">Especificar complicaciones</label><textarea id="embDetalle" placeholder="Diabetes gestacional, preeclampsia..." oninput="tocar()"></textarea></div>
+          <div class="field"><label>Tipo de parto</label>
+            <div class="opts" id="grp_parto">
+              <label class="opt"><input type="radio" name="parto" value="Vaginal">Vaginal</label>
+              <label class="opt"><input type="radio" name="parto" value="Cesárea">Cesárea</label>
+              <label class="opt"><input type="radio" name="parto" value="Instrumentado">Instrumentado</label>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Edad gestacional</label>
+              <select id="edadGest" onchange="tocar();detectarAlertas()">
+                <option value="">Seleccionar...</option>
+                <option value="termino">A término (37-42 sem)</option>
+                <option value="prematuro">Prematuro (&lt;37 sem)</option>
+                <option value="postermino">Post-término (&gt;42 sem)</option>
+              </select>
+            </div>
+            <div class="field"><label for="semPrem">Si prematuro, semanas</label><input type="text" id="semPrem" placeholder="Ej: 34" oninput="tocar()"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="peso">Peso al nacer (gr)</label><input type="text" id="peso" placeholder="Ej: 3200" oninput="tocar()"></div>
+            <div class="field"><label for="apgar">APGAR</label><input type="text" id="apgar" placeholder="Ej: 8/9" oninput="tocar()"></div>
+          </div>
+          <div class="field"><label>¿Hospitalización neonatal?</label>
+            <div class="opts" id="grp_hosp">
+              <label class="opt"><input type="radio" name="hosp" value="No">No</label>
+              <label class="opt warn"><input type="radio" name="hosp" value="Sí">Sí</label>
+            </div>
+          </div>
+          <div class="field"><label for="hospDetalle">Detalles de hospitalización</label><textarea id="hospDetalle" placeholder="Motivo y días..." oninput="tocar()"></textarea></div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(0)">← Anterior</button><button class="nav-btn primary" onclick="switchTab(2)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-2">
+        <div class="section">
+          <div class="section-title">🚶 Desarrollo motor</div>
+          <div class="hito">
+            <div class="hito-title">Sostén cefálico <span class="hint">esperado 2-4 meses</span></div>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="motor1_normal" onchange="tocar();detectarAlertas()">Normal (2-4m)</label>
+              <label class="opt warn"><input type="checkbox" id="motor1_ret" onchange="tocar();detectarAlertas()">⚠️ En desfase (&gt;4m)</label>
+            </div>
+            <div class="hito-notes"><label for="motor1_notas">Notas:</label><textarea id="motor1_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Sedestación <span class="hint">esperado 6-8 meses</span></div>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="motor2_normal" onchange="tocar();detectarAlertas()">Normal (6-8m)</label>
+              <label class="opt warn"><input type="checkbox" id="motor2_ret" onchange="tocar();detectarAlertas()">⚠️ En desfase (&gt;9m)</label>
+            </div>
+            <div class="hito-notes"><label for="motor2_notas">Notas:</label><textarea id="motor2_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Gateo <span class="hint">esperado 8-10 meses</span></div>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="motor3_normal" onchange="tocar()">Sí gateó</label>
+              <label class="opt"><input type="checkbox" id="motor3_no" onchange="tocar()">No gateó</label>
+            </div>
+            <div class="hito-notes"><label for="motor3_notas">Notas:</label><textarea id="motor3_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Marcha independiente <span class="hint">esperado 12-15 meses</span></div>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="motor4_normal" onchange="tocar();detectarAlertas()">Normal (12-15m)</label>
+              <label class="opt warn"><input type="checkbox" id="motor4_ret" onchange="tocar();detectarAlertas()">⚠️ En desfase (&gt;18m)</label>
+            </div>
+            <div class="hito-notes"><label for="motor4_notas">Notas:</label><textarea id="motor4_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="field"><label for="motorObs">Observaciones generales</label><textarea id="motorObs" placeholder="Torpeza motora, marcha en puntas..." oninput="tocar()"></textarea></div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(1)">← Anterior</button><button class="nav-btn primary" onclick="switchTab(3)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-3">
+        <div class="section">
+          <div class="section-title">💬 Desarrollo del lenguaje</div>
+          <div class="hito">
+            <div class="hito-title">Balbuceo canónico <span class="hint">esperado 6-10 meses</span></div>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="leng1_normal" onchange="tocar();detectarAlertas()">Presente (6-10m)</label>
+              <label class="opt warn"><input type="checkbox" id="leng1_ret" onchange="tocar();detectarAlertas()">⚠️ En desfase (&gt;12m)</label>
+              <label class="opt warn"><input type="checkbox" id="leng1_no" onchange="tocar();detectarAlertas()">⚠️ Ausente</label>
+            </div>
+            <div class="hito-notes"><label for="leng1_notas">Notas:</label><textarea id="leng1_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Primeras palabras <span class="hint">esperado 10-15 meses</span></div>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="leng2_normal" onchange="tocar();detectarAlertas()">Normal (10-15m)</label>
+              <label class="opt warn"><input type="checkbox" id="leng2_ret" onchange="tocar();detectarAlertas()">⚠️ En desfase (&gt;18m)</label>
+              <label class="opt warn"><input type="checkbox" id="leng2_no" onchange="tocar();detectarAlertas()">⚠️ Aún no dice palabras</label>
+            </div>
+            <div class="field" style="margin-top:10px"><label for="edadPalabras">¿A qué edad dijo sus primeras palabras?</label><input type="text" id="edadPalabras" placeholder="Ej: 15 meses" oninput="tocar()"></div>
+            <div class="hito-notes"><label for="leng2_notas">Notas:</label><textarea id="leng2_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Frases de 2 palabras <span class="hint">esperado 18-24 meses</span></div>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="leng3_normal" onchange="tocar()">Presente (18-24m)</label>
+              <label class="opt"><input type="checkbox" id="leng3_ret" onchange="tocar()">En desfase (&gt;24m)</label>
+              <label class="opt"><input type="checkbox" id="leng3_no" onchange="tocar()">No combina palabras</label>
+            </div>
+            <div class="hito-notes"><label for="leng3_notas">Notas:</label><textarea id="leng3_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="field"><label>Vocabulario actual</label>
+            <div class="opts" id="grp_vocabulario">
+              <label class="opt"><input type="radio" name="vocabulario" value="Rico (acorde edad)">Rico (acorde edad)</label>
+              <label class="opt"><input type="radio" name="vocabulario" value="Limitado">Limitado</label>
+              <label class="opt warn"><input type="radio" name="vocabulario" value="Muy limitado (<10 palabras)" onchange="detectarAlertas()">⚠️ Muy limitado (&lt;10 palabras)</label>
+            </div>
+          </div>
+          <div class="field"><label>Inteligibilidad del habla</label>
+            <div class="opts" id="grp_inteligibilidad">
+              <label class="opt"><input type="radio" name="inteligibilidad" value="100%">100%</label>
+              <label class="opt"><input type="radio" name="inteligibilidad" value="75%">75%</label>
+              <label class="opt"><input type="radio" name="inteligibilidad" value="50%">50%</label>
+              <label class="opt warn"><input type="radio" name="inteligibilidad" value="≤25%" onchange="detectarAlertas()">⚠️ ≤25%</label>
+            </div>
+          </div>
+          <div class="field"><label for="lengObs">Observaciones generales del lenguaje</label><textarea id="lengObs" placeholder="Omisiones, sustituciones, uso de gestos..." oninput="tocar()"></textarea></div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(2)">← Anterior</button><button class="nav-btn primary" onclick="switchTab(4)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-4">
+        <div class="section">
+          <div class="section-title">🍽️ Alimentación y deglución</div>
+          <div class="field"><label>Tipo de lactancia</label>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="lact_materna" onchange="tocar()">Materna exclusiva</label>
+              <label class="opt"><input type="checkbox" id="lact_mixta" onchange="tocar()">Mixta</label>
+              <label class="opt"><input type="checkbox" id="lact_formula" onchange="tocar()">Fórmula</label>
+            </div>
+          </div>
+          <div class="field"><label for="durLact">Duración de la lactancia</label><input type="text" id="durLact" placeholder="Ej: 6 meses" oninput="tocar()"></div>
+          <div class="hito">
+            <div class="hito-title">Succión</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="succion" value="Sin dificultades" onchange="tocar()">Sin dificultades</label>
+              <label class="opt warn"><input type="radio" name="succion" value="Con dificultades" onchange="tocar()">Con dificultades</label>
+            </div>
+            <div class="hito-notes"><label for="succDetalle">Especificar:</label><textarea id="succDetalle" placeholder="Succión débil, se cansaba..." oninput="tocar()"></textarea></div>
+          </div>
+          <div class="field"><label>Alimentación actual</label>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="alim_todo" onchange="tocar()">Come de todo</label>
+              <label class="opt"><input type="checkbox" id="alim_select" onchange="tocar()">Selectivo</label>
+              <label class="opt"><input type="checkbox" id="alim_papilla" onchange="tocar()">Solo papillas</label>
+            </div>
+          </div>
+          <div class="field"><label>Dificultades al comer</label>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="dif1" onchange="tocar()">Masticación lenta</label>
+              <label class="opt"><input type="checkbox" id="dif2" onchange="tocar()">Escape de saliva</label>
+              <label class="opt warn"><input type="checkbox" id="dif3" onchange="tocar();detectarAlertas()">⚠️ Atragantamientos frecuentes</label>
+              <label class="opt"><input type="checkbox" id="dif4" onchange="tocar()">Rechazo texturas</label>
+              <label class="opt"><input type="checkbox" id="dif5" onchange="tocar()">Tos al comer</label>
+            </div>
+          </div>
+          <div class="field"><label for="alimObs">Observaciones alimentación</label><textarea id="alimObs" placeholder="Conductas, preferencias, rechazos..." oninput="tocar()"></textarea></div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(3)">← Anterior</button><button class="nav-btn primary" onclick="switchTab(5)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-5">
+        <div class="section">
+          <div class="section-title">🏥 Antecedentes médicos</div>
+          <div class="field"><label>Otitis</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="otitis" value="No" onchange="tocar()">No</label>
+              <label class="opt"><input type="radio" name="otitis" value="Ocasional" onchange="tocar()">Ocasional</label>
+              <label class="opt warn"><input type="radio" name="otitis" value="Recurrente" onchange="tocar()">Recurrente</label>
+            </div>
+          </div>
+          <div class="field"><label>Evaluación auditiva</label>
+            <div class="opts">
+              <label class="opt warn"><input type="radio" name="auditivo" value="No evaluado" onchange="tocar();detectarAlertas()">No evaluado</label>
+              <label class="opt"><input type="radio" name="auditivo" value="Normal" onchange="tocar()">Normal</label>
+              <label class="opt warn"><input type="radio" name="auditivo" value="Con problema" onchange="tocar();detectarAlertas()">⚠️ Con problema</label>
+            </div>
+          </div>
+          <div class="field"><label for="audDetalle">Detalles problema auditivo</label><textarea id="audDetalle" placeholder="Tipo de hipoacusia, uso de audífonos..." oninput="tocar()"></textarea></div>
+          <div class="field"><label>Diagnósticos médicos previos</label>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="diag_ninguno" onchange="tocar()">Ninguno</label>
+              <label class="opt"><input type="checkbox" id="diag_tea" onchange="tocar()">TEA</label>
+              <label class="opt"><input type="checkbox" id="diag_tdah" onchange="tocar()">TDAH</label>
+              <label class="opt"><input type="checkbox" id="diag_sint" onchange="tocar()">Síndrome genético</label>
+              <label class="opt"><input type="checkbox" id="diag_neuro" onchange="tocar()">Trastorno neurológico</label>
+              <label class="opt"><input type="checkbox" id="diag_otro" onchange="tocar()">Otro</label>
+            </div>
+          </div>
+          <div class="field"><label for="diagDetalle">Especificar diagnósticos</label><textarea id="diagDetalle" placeholder="Diagnóstico, edad, profesional..." oninput="tocar()"></textarea></div>
+          <div class="field"><label>Medicamentos actuales</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="medicamentos" value="No" onchange="tocar()">No</label>
+              <label class="opt"><input type="radio" name="medicamentos" value="Sí" onchange="tocar()">Sí</label>
+            </div>
+          </div>
+          <div class="field"><label for="medDetalle">Especificar medicamentos</label><textarea id="medDetalle" placeholder="Nombre, dosis, para qué..." oninput="tocar()"></textarea></div>
+          <div class="field"><label>Terapias actuales</label>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="ter_fono" onchange="tocar()">Fonoaudiología</label>
+              <label class="opt"><input type="checkbox" id="ter_to" onchange="tocar()">T. Ocupacional</label>
+              <label class="opt"><input type="checkbox" id="ter_psico" onchange="tocar()">Psicología</label>
+              <label class="opt"><input type="checkbox" id="ter_kine" onchange="tocar()">Kinesiología</label>
+            </div>
+          </div>
+          <div class="field"><label for="terDetalle">Detalles de terapias</label><textarea id="terDetalle" placeholder="Frecuencia, desde cuándo, lugar..." oninput="tocar()"></textarea></div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(4)">← Anterior</button><button class="nav-btn primary" onclick="switchTab(6)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-6">
+        <div class="section">
+          <div class="section-title">🤝 Desarrollo sociocomunicativo</div>
+          <div class="hito">
+            <div class="hito-title">Contacto visual</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="visual" value="Adecuado" onchange="tocar()">Adecuado</label>
+              <label class="opt"><input type="radio" name="visual" value="Breve/intermitente" onchange="tocar()">Breve/intermitente</label>
+              <label class="opt warn"><input type="radio" name="visual" value="Evitativo" onchange="tocar();detectarAlertas()">⚠️ Evitativo</label>
+            </div>
+            <div class="hito-notes"><label for="visual_notas">Notas:</label><textarea id="visual_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Responde a su nombre</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="respNombre" value="Siempre" onchange="tocar()">Siempre</label>
+              <label class="opt"><input type="radio" name="respNombre" value="A veces" onchange="tocar()">A veces</label>
+              <label class="opt warn"><input type="radio" name="respNombre" value="Rara vez/Nunca" onchange="tocar()">Rara vez/Nunca</label>
+            </div>
+            <div class="hito-notes"><label for="respNombre_notas">Notas:</label><textarea id="respNombre_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Señala para mostrar interés</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="senala" value="Sí, frecuentemente" onchange="tocar()">Sí, frecuentemente</label>
+              <label class="opt"><input type="radio" name="senala" value="Ocasionalmente" onchange="tocar()">Ocasionalmente</label>
+              <label class="opt warn"><input type="radio" name="senala" value="No señala" onchange="tocar()">No señala</label>
+            </div>
+            <div class="hito-notes"><label for="senala_notas">Notas:</label><textarea id="senala_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Juego simbólico</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="juego" value="Presente y variado" onchange="tocar()">Presente y variado</label>
+              <label class="opt"><input type="radio" name="juego" value="Limitado/repetitivo" onchange="tocar()">Limitado/repetitivo</label>
+              <label class="opt warn"><input type="radio" name="juego" value="Ausente" onchange="tocar()">Ausente</label>
+            </div>
+            <div class="hito-notes"><label for="juego_notas">Notas:</label><textarea id="juego_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">Interés por otros niños</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="pares" value="Busca jugar con otros" onchange="tocar()">Busca jugar con otros</label>
+              <label class="opt"><input type="radio" name="pares" value="Juego paralelo" onchange="tocar()">Juego paralelo</label>
+              <label class="opt warn"><input type="radio" name="pares" value="Prefiere estar solo" onchange="tocar()">Prefiere estar solo</label>
+            </div>
+            <div class="hito-notes"><label for="pares_notas">Notas:</label><textarea id="pares_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="field"><label for="socObs">Observaciones socialización</label><textarea id="socObs" placeholder="Conductas sociales, dificultades..." oninput="tocar()"></textarea></div>
+        </div>
+        <div class="section">
+          <div class="section-title">🎮 Escala de juego (CASBY)</div>
+          <label class="scale-item" style="margin-bottom:16px">
+            <input type="checkbox" id="casby_no_aplica" onchange="toggleCasbyNoAplica(this)">
+            <span><b>No aplica para este paciente</b><br>ej. edad fuera de rango, no coopera, o ya evaluado con otra pauta</span>
+          </label>
+          <div id="casbyContenido">
+          <div class="hito">
+            <div class="hito-title">I. Sensoriomotor - exploratorio <span class="hint">esperado 2-4 meses</span></div>
+            <div class="scale-list">
+              <label class="scale-item"><input type="checkbox" id="casby1_a" onchange="tocar()"><span>Alcanza, agarra, toma, frota y lleva objetos a la boca</span></label>
+              <label class="scale-item"><input type="checkbox" id="casby1_b" onchange="tocar()"><span>Toma y mira objetos</span></label>
+              <label class="scale-item"><input type="checkbox" id="casby1_c" onchange="tocar()"><span>Aporrea / golpea repetitivamente</span></label>
+            </div>
+            <div class="hito-notes"><label for="casby1_notas">Notas:</label><textarea id="casby1_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">II. Relacional - no funcional <span class="hint">esperado 6-10 meses</span></div>
+            <div class="scale-list">
+              <label class="scale-item"><input type="checkbox" id="casby2_a" onchange="tocar()"><span>Relaciona objetos sin importar su uso convencional</span></label>
+              <label class="scale-item"><input type="checkbox" id="casby2_b" onchange="tocar()"><span>Toma dos o más objetos</span></label>
+              <label class="scale-item"><input type="checkbox" id="casby2_c" onchange="tocar()"><span>Apila, choca, anida, empuja objetos</span></label>
+            </div>
+            <div class="hito-notes"><label for="casby2_notas">Notas:</label><textarea id="casby2_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">III. Funcional - convencional <span class="hint">esperado 10-12 meses</span></div>
+            <div class="scale-list">
+              <label class="scale-item"><input type="checkbox" id="casby3_a" onchange="tocar()"><span>Uso típico/funcional del objeto (bebe de taza, empuja auto, alimenta muñeca, garabatea)</span></label>
+              <label class="scale-item"><input type="checkbox" id="casby3_b" onchange="tocar()"><span>Relaciona objetos de forma social-convencional (taza en platillo, revuelve con cuchara)</span></label>
+            </div>
+            <div class="hito-notes"><label for="casby3_notas">Notas:</label><textarea id="casby3_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">IV. Simbólico <span class="hint">esperado 12-30 meses</span></div>
+            <div class="field" style="margin-bottom:16px">
+              <label>Agente <span class="hint">quién realiza la acción</span></label>
+              <div class="scale-list">
+                <label class="scale-item"><input type="radio" name="casby4_agente" value="Sí mismo (12-18m)" onchange="tocar()"><span><b>Sí mismo</b> <span class="scale-age">12-18m</span><br>simula beber de la taza, hablar por teléfono, cepillarse el pelo</span></label>
+                <label class="scale-item"><input type="radio" name="casby4_agente" value="Pasivo-Otro (18-24m)" onchange="tocar()"><span><b>Pasivo-Otro</b> <span class="scale-age">18-24m</span><br>pone la taza en la boca del oso, el teléfono en la oreja del muñeco</span></label>
+                <label class="scale-item"><input type="radio" name="casby4_agente" value="Activo-Otro (24-30m)" onchange="tocar()"><span><b>Activo-Otro</b> <span class="scale-age">24-30m</span><br>le da "animación" al muñeco: hace que el oso "beba" o "hable" solo</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Instrumento <span class="hint">objeto usado</span></label>
+              <div class="scale-list">
+                <label class="scale-item"><input type="radio" name="casby4_instrumento" value="Real (12-18m)" onchange="tocar()"><span><b>Real</b> <span class="scale-age">12-18m</span><br>usa el objeto real de forma típica (taza real)</span></label>
+                <label class="scale-item"><input type="radio" name="casby4_instrumento" value="Sustituto (18-24m)" onchange="tocar()"><span><b>Sustituto</b> <span class="scale-age">18-24m</span><br>usa un objeto como sustituto (bloque como teléfono o taza)</span></label>
+                <label class="scale-item"><input type="radio" name="casby4_instrumento" value="Imaginario (24-30m)" onchange="tocar()"><span><b>Imaginario</b> <span class="scale-age">24-30m</span><br>ejecuta el esquema sin objeto real (bebe de taza imaginaria)</span></label>
+              </div>
+            </div>
+            <div class="hito-notes"><label for="casby4_notas">Notas:</label><textarea id="casby4_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="hito">
+            <div class="hito-title">V. Esquema <span class="hint">esperado 12-30 meses</span></div>
+            <div class="scale-list">
+              <label class="scale-item"><input type="radio" name="casby5_esquema" value="Único (12-18m)" onchange="tocar()"><span><b>Único</b> <span class="scale-age">12-18m</span><br>ejecuta un acto de juego aislado (pone la botella en la boca de la muñeca, cepilla al muñeco)</span></label>
+              <label class="scale-item"><input type="radio" name="casby5_esquema" value="Múltiple (18-24m)" onchange="tocar()"><span><b>Múltiple</b> <span class="scale-age">18-24m</span><br>encadena dos o más actos de juego (peina al oso y luego lo hace comer)</span></label>
+              <label class="scale-item"><input type="radio" name="casby5_esquema" value="Complejo/Planeado (24-30m)" onchange="tocar()"><span><b>Complejo / Planeado</b> <span class="scale-age">24-30m</span><br>planifica la secuencia antes de ejecutarla, busca los objetos que necesita y organiza el juego con anticipación</span></label>
+            </div>
+            <div class="hito-notes"><label for="casby5_notas">Notas:</label><textarea id="casby5_notas" oninput="tocar()"></textarea></div>
+          </div>
+          <div class="field"><label for="casby_notas">Observaciones generales del juego</label><textarea id="casby_notas" placeholder="Nivel de juego alcanzado, variedad, contexto de observación..." oninput="tocar()"></textarea></div>
+          </div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(5)">← Anterior</button><button class="nav-btn primary" onclick="switchTab(7)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-7">
+        <div class="section">
+          <div class="section-title">🎒 Escolaridad</div>
+          <div class="field"><label>Asiste a establecimiento</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="escolaridad" value="No asiste" onchange="tocar()">No asiste</label>
+              <label class="opt"><input type="radio" name="escolaridad" value="Sala cuna" onchange="tocar()">Sala cuna</label>
+              <label class="opt"><input type="radio" name="escolaridad" value="Jardín infantil" onchange="tocar()">Jardín infantil</label>
+              <label class="opt"><input type="radio" name="escolaridad" value="Pre-kínder/Kínder" onchange="tocar()">Pre-kínder/Kínder</label>
+              <label class="opt"><input type="radio" name="escolaridad" value="Educación básica" onchange="tocar()">Educación básica</label>
+            </div>
+          </div>
+          <div class="field"><label for="nombreEscuela">Nombre del establecimiento</label><input type="text" id="nombreEscuela" placeholder="Nombre del colegio/jardín" oninput="tocar()"></div>
+          <div class="field"><label>Tipo de educación</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="tipoEsc" value="Regular" onchange="tocar()">Regular</label>
+              <label class="opt"><input type="radio" name="tipoEsc" value="Regular con PIE" onchange="tocar()">Regular con PIE</label>
+              <label class="opt"><input type="radio" name="tipoEsc" value="Educación especial" onchange="tocar()">Educación especial</label>
+            </div>
+          </div>
+          <div class="field"><label for="adaptEsc">Adaptación/rendimiento escolar</label><textarea id="adaptEsc" placeholder="Cómo se adapta, participa..." oninput="tocar()"></textarea></div>
+          <div class="field"><label for="obsEscuela">Observaciones educadoras/profesores</label><textarea id="obsEscuela" placeholder="Comentarios del establecimiento..." oninput="tocar()"></textarea></div>
+        </div>
+        <div class="section">
+          <div class="section-title">👨‍👩‍👧 Antecedentes familiares</div>
+          <div class="field"><label>Antecedentes familiares de dificultades habla/lenguaje</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="antFam" value="No" onchange="tocar()">No</label>
+              <label class="opt"><input type="radio" name="antFam" value="Sí" onchange="tocar()">Sí</label>
+            </div>
+          </div>
+          <div class="field"><label for="famDetalle">Especificar antecedentes</label><textarea id="famDetalle" placeholder="Quién, qué dificultad..." oninput="tocar()"></textarea></div>
+          <div class="field"><label for="composFam">Composición familiar</label><textarea id="composFam" placeholder="Con quién vive el niño..." oninput="tocar()"></textarea></div>
+          <div class="field"><label>Idiomas en casa</label>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" id="idioma_esp" onchange="tocar()">Español</label>
+              <label class="opt"><input type="checkbox" id="idioma_otro" onchange="tocar()">Otro idioma</label>
+            </div>
+          </div>
+          <div class="field"><label for="otroIdioma">Especificar otro idioma</label><input type="text" id="otroIdioma" placeholder="Inglés, mapudungun..." oninput="tocar()"></div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(6)">← Anterior</button><button class="nav-btn primary" onclick="switchTab(8)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-8">
+        <div class="section">
+          <div class="section-title">🗣️ TAR — Test de Articulación a la Repetición</div>
+          <p style="font-size:.76rem;color:var(--tm);line-height:1.6;margin-bottom:12px">Anota lo que el niño realmente dice en cada palabra. Si lo dice bien, marca <b>✅ Correcto</b>. Si no, escribe su producción y marca el tipo de error. Es opcional — completa solo lo que necesites evaluar.</p>
+          <label class="scale-item">
+            <input type="checkbox" id="tar_no_aplica" onchange="toggleTarNoAplica(this)">
+            <span><b>No aplica para este paciente</b><br>ej. muy pequeño para el instrumento, no coopera, o ya evaluado con otra pauta</span>
+          </label>
+        </div>
+        <div id="tarContainer"></div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(7)">← Anterior</button><button class="nav-btn primary" onclick="switchTab(9)">Siguiente →</button></div>
+      </div>
+      <div class="tab-content" id="tab-9">
+        <div class="section">
+          <div class="section-title">📝 Observaciones finales y conclusiones</div>
+          <div class="field"><label for="obsFinal">Observaciones adicionales</label><textarea id="obsFinal" style="min-height:110px" placeholder="Cualquier información relevante no contemplada anteriormente..." oninput="tocar()"></textarea><button type="button" class="ia-btn" onclick="mejorarRedaccion('obsFinal','observaciones',this)">✨ Redactar mejor</button></div>
+          <div class="field"><label for="impresion">Impresión clínica / Hipótesis diagnósticas</label><textarea id="impresion" style="min-height:100px" placeholder="Probable diagnóstico, áreas de preocupación..." oninput="tocar()"></textarea><button type="button" class="ia-btn" onclick="mejorarRedaccion('impresion','observaciones',this)">✨ Redactar mejor</button></div>
+          <div class="field"><label for="planAccion">Plan de acción recomendado</label><textarea id="planAccion" style="min-height:100px" placeholder="Derivaciones necesarias, evaluaciones adicionales, tratamiento sugerido..." oninput="tocar()"></textarea><button type="button" class="ia-btn" onclick="mejorarRedaccion('planAccion','tareas',this)">✨ Redactar mejor</button></div>
+        </div>
+        <div class="nav-btns"><button class="nav-btn" onclick="switchTab(8)">← Anterior</button><button class="nav-btn primary" onclick="guardarPaciente()">💾 Guardar evaluación</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">¿Eliminar paciente?</h3>
+    <p id="modalText">Esta acción no se puede deshacer.</p>
+    <div class="row">
+      <button class="btn btn-ghost" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn btn-danger" id="modalConfirmBtn">Eliminar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="guiaBg">
+  <div class="modal modal-guia">
+    <div class="guia-logo">
+      <img src="data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><circle cx="30" cy="30" r="28" fill="%23C0AADC"/><text x="30" y="38" font-size="24" text-anchor="middle" fill="white" font-family="sans-serif">W</text></svg>" alt="Werni"/>
+    </div>
+    <h3>¡Bienvenida a Anamnesis Infantil Pro! 👋</h3>
+    <p class="guia-sub">Antes de empezar, esto es lo esencial:</p>
+    <div class="guia-item">
+      <span class="guia-ico">💾</span>
+      <div><b>Guardado local</b><br>Tus pacientes se guardan en este navegador (no en la nube). Usa <b>"Exportar"</b> de vez en cuando para tener un respaldo — así nunca pierdes tu información.</div>
+    </div>
+    <div class="guia-item">
+      <span class="guia-ico">📑</span>
+      <div><b>9 pestañas</b><br>Avanza a tu ritmo por Identificación, Perinatales, Motor, Lenguaje, etc. El progreso se guarda solo mientras escribes.</div>
+    </div>
+    <div class="guia-item">
+      <span class="guia-ico">⚠️</span>
+      <div><b>Alertas automáticas</b><br>Si detecta señales de alerta en el desarrollo, te avisa arriba con un banner — revisa cada pestaña con cuidado.</div>
+    </div>
+    <div class="guia-item">
+      <span class="guia-ico">🧠</span>
+      <div><b>Werni</b><br>El circulito de abajo a la derecha te da tips y preguntas sugeridas para la familia. Son sugerencias, nunca un diagnóstico.</div>
+    </div>
+    <div class="guia-item">
+      <span class="guia-ico">🎨</span>
+      <div><b>Estilo de color</b><br>Cambia entre teal y rosa pastel desde el botón bajo el buscador de pacientes.</div>
+    </div>
+    <div class="guia-item">
+      <span class="guia-ico">🔑</span>
+      <div><b>Redactar mejor con IA</b><br>Es opcional: si configuras tu propia clave de Anthropic (botón "🔑 IA de Werni"), puedes pedirle a Werni que mejore la redacción de tus textos con un clic.</div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px" onclick="cerrarGuia()">Entendido, ¡empecemos! ✨</button>
+  </div>
+</div>
+<div class="modal-bg" id="iaConfigBg">
+  <div class="modal modal-guia">
+    <h3>🔑 Configurar IA de Werni</h3>
+    <p class="guia-sub" style="margin-bottom:14px!important">Para usar "✨ Redactar mejor" necesitas tu propia clave de Anthropic (Claude). Tú controlas el gasto — normalmente cuesta centavos por texto.</p>
+    <div class="guia-item">
+      <span class="guia-ico">1️⃣</span>
+      <div>Entra a <b>console.anthropic.com</b> y crea una cuenta (si no tienes).</div>
+    </div>
+    <div class="guia-item">
+      <span class="guia-ico">2️⃣</span>
+      <div>Ve a la sección <b>"API Keys"</b> y crea una clave nueva.</div>
+    </div>
+    <div class="guia-item">
+      <span class="guia-ico">3️⃣</span>
+      <div>Cópiala y pégala aquí abajo. Se guarda solo en este navegador — nunca se envía a nadie más que a Anthropic directamente.</div>
+    </div>
+    <div class="field" style="margin-top:6px">
+      <label>Tu clave de API</label>
+      <input type="text" id="iaApiKeyInput" placeholder="sk-ant-...">
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-ghost" onclick="cerrarConfigIA()">Cancelar</button>
+      <button class="btn btn-primary" onclick="guardarApiKey()">Guardar clave</button>
+    </div>
+    <button class="btn btn-danger" style="width:100%;justify-content:center;margin-top:8px" onclick="borrarApiKey()">🗑️ Quitar clave guardada</button>
+  </div>
+</div>
+<div class="print-report" id="printReport"></div>
+<div class="werni-float" id="werniFloat">
+  <div class="werni-panel" id="werniPanel">
+    <div class="werni-panel-hd">
+      <img src="data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><circle cx="30" cy="30" r="28" fill="%23C0AADC"/><text x="30" y="38" font-size="24" text-anchor="middle" fill="white" font-family="sans-serif">W</text></svg>" alt="Werni"/>
+      <div style="flex:1;min-width:0">
+        <b>Werni</b>
+        <div class="werni-sub" id="werniPacienteTxt">Tips clínicos</div>
+      </div>
+      <button class="werni-close" onclick="toggleWerni()">✕</button>
+    </div>
+    <div class="werni-disclaimer">💡 Sugerencias generales para orientar tu evaluación — no reemplazan tu criterio clínico ni constituyen un diagnóstico.</div>
+    <div id="werniTips"></div>
+    <button class="werni-refresh" onclick="generarTipsWerni()">🔄 Actualizar sugerencias</button>
+    <div class="werni-ia-block">
+      <div id="werniAnalisisIA"></div>
+      <button class="werni-refresh werni-ia-btn" id="werniAnalizarBtn" onclick="analizarConIA()">🧠 Análisis profundo con IA</button>
+    </div>
+  </div>
+  <button class="werni-btn" onclick="toggleWerni()" title="Werni · Tips clínicos">
+    <img src="data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><circle cx="30" cy="30" r="28" fill="%23C0AADC"/><text x="30" y="38" font-size="24" text-anchor="middle" fill="white" font-family="sans-serif">W</text></svg>" alt="Werni"/>
+  </button>
+</div>
+<script>
+const STORAGE_KEY = 'fonoAprende_anamnesis_pacientes_v1';
+let pacienteActualId = null;
+let currentTab = 0;
+let autoSaveTimer = null;
+let dirty = false;
+let lastSavedAt = null;
+
+function toggleSidebar(){
+  document.querySelector('.sb').classList.toggle('open');
+  document.getElementById('sbOverlay').classList.toggle('show');
+}
+function cerrarSidebarSiAngosto(){
+  if(window.innerWidth<=900){
+    document.querySelector('.sb').classList.remove('open');
+    document.getElementById('sbOverlay').classList.remove('show');
+  }
+}
+
+const GUIA_KEY = 'fonoAprende_guia_vista_v1';
+function abrirGuia(){ document.getElementById('guiaBg').classList.add('show'); }
+function cerrarGuia(){
+  document.getElementById('guiaBg').classList.remove('show');
+  localStorage.setItem(GUIA_KEY, '1');
+}
+
+const WERNI_TIPS_MAP = [
+  ['debería estar adquirido', 'El TAR muestra un fonema con error que ya debería estar adquirido para su edad según Susanibar — prioriza trabajar ese sonido y evalúa si hay más fonemas en la misma situación.'],
+  ['sostén cefálico', 'Hay un hito motor en desfase: revisa el tono muscular general y considera evaluar la pertinencia de derivar a kinesiología.'],
+  ['sedestación', 'Pregunta si mantiene buen control de tronco al sentarse — ayuda a diferenciar hipotonía de un simple desfase.'],
+  ['marcha', 'Confirma si camina con apoyo, en puntillas o de forma asimétrica; puede orientar hacia evaluación neurológica.'],
+  ['balbuceo', '¿Cómo reacciona a sonidos fuertes o a su nombre? Si no tiene evaluación auditiva reciente, es un buen momento para derivar.'],
+  ['Primeras palabras', '¿Usa gestos para pedir o mostrar interés (señalar, saludar, decir adiós)? Ayuda a diferenciar un retraso puramente expresivo.'],
+  ['Aún no dice palabras', 'Revisa también la comprensión de órdenes simples — si también está afectada, prioriza descartar hipoacusia.'],
+  ['Vocabulario muy limitado', 'Pregunta por vocabulario comprensivo (lo que entiende) versus expresivo (lo que dice) — suelen ir desfasados entre sí.'],
+  ['Inteligibilidad', '¿Quién le entiende mejor: la familia o los desconocidos? Orienta hacia una evaluación fonológica (TAR / TEPROSIF-R).'],
+  ['visual evitativo', 'Junto con no responder al nombre o no señalar, es una señal a monitorear — considera aplicar M-CHAT y evaluar derivación.'],
+  ['Atragantamientos', 'Prioriza esta evaluación: pregunta por tos o cambio de color al comer, y qué texturas tolera actualmente.'],
+  ['Problema auditivo', 'Antes de avanzar con hipótesis de lenguaje, conviene confirmar el estado auditivo actual.'],
+  ['nunca evaluada', 'La audición es la base del desarrollo del lenguaje — vale la pena derivar a evaluación audiológica antes de cerrar el diagnóstico.'],
+];
+const WERNI_TIPS_GENERAL = [
+  'Registra el motivo de consulta con las palabras textuales de la familia — ayuda mucho al redactar el informe final.',
+  'Si el niño tiene menos de 3 años, revisa con detalle balbuceo, primeras palabras y gestos comunicativos tempranos.',
+  'Pregunta siempre por antecedentes familiares de dificultades de habla o lenguaje — suele quedar fuera de la conversación.',
+  'Si hay más de una señal de alerta activa a la vez, prioriza la derivación en lugar de esperar próximas sesiones.',
+  '¿El niño es bilingüe? Considera que el desarrollo puede verse distinto y no siempre implica un trastorno.'
+];
+
+const WERNI_KEYWORD_MAP = [
+  [/no habla|dice pocas palabras|no dice nada|solo hace ruidos|no dice palabras/, 'El motivo de consulta sugiere revisar vocabulario expresivo vs. comprensivo, y si ya usa gestos comunicativos (señalar, saludar).'],
+  [/no balbuce/, 'Pregunta desde qué edad no ha balbuceado y si tiene evaluación auditiva reciente — es una señal prelingüística importante.'],
+  [/nadie.*entiende|habla (enredado|raro|chistoso)|no se le entiende|no le entienden/, 'Motivo típico de evaluación fonológica — considera aplicar TAR o TEPROSIF-R.'],
+  [/cuesta la r|dice la l en vez de la r|no dice la rr/, 'La /r/ vibrante se adquiere recién entre los 4 y 5 años — confirma la edad antes de indicar tratamiento.'],
+  [/ceceo|escupe al hablar|saca la lengua/, 'Revisa estructuras orofaciales (frenillo, tono lingual) — puede haber un componente motor asociado.'],
+  [/tartamude|se traba|repite (sílabas|palabras)/, 'Evalúa con ADL y diferencia una disfluencia típica del desarrollo de una tartamudez persistente.'],
+  [/no señala|no mira|evita.*contacto visual|juega solo|no interactúa|ecolalia|perdió palabras|regres/, 'Son señales de alerta de comunicación social — considera aplicar M-CHAT y evaluar derivación a neurología.'],
+  [/se atraganta|no mastica|babea|se ahoga|tose al comer/, 'Prioriza la evaluación de deglución: pregunta por tos, cambios de color o qué texturas tolera hoy.'],
+  [/no acepta texturas|solo come papilla|muy selectivo/, 'Revisa desde cuándo ocurre y si hay hipersensibilidad oral asociada.'],
+  [/no aprende a leer|confunde letras|invierte letras|lee.*lento/, 'Orienta la evaluación hacia conciencia fonológica y una posible derivación PIE.'],
+  [/voz nasal|habla por la nariz|suena gangoso/, 'Sospecha de resonancia alterada — revisa antecedentes de fisura o insuficiencia velofaríngea.'],
+  [/voz ronca|se le cansa la voz|voz forzada/, 'Considera una evaluación vocal (RASATI) y pautas de higiene vocal.'],
+  [/prematuro|hipoxia|uci neonatal/, 'Al comparar con los hitos esperados, recuerda ajustar la edad por prematurez.'],
+  [/frenillo/, 'Evalúa el impacto funcional de la anquiloglosia antes de decidir una derivación quirúrgica.'],
+  [/down|autismo|\btea\b/, 'Con una condición asociada, ajusta tus expectativas de hitos según ella y no solo la edad cronológica.'],
+  [/otitis|tubos.*oíd|hipoacusia|audífono/, 'Hay un antecedente auditivo relevante — confirma que tenga una evaluación audiológica reciente.'],
+  [/no entiende|no sigue instrucciones|hay que repetirle|no responde a su nombre|no reacciona cuando le hablan/, 'La dificultad parece más comprensiva que expresiva — es clave descartar hipoacusia antes de seguir avanzando.'],
+  [/se distrae|mala memoria|no sigue instrucciones del profesor/, 'Podría haber un componente atencional o de memoria de trabajo asociado — vale la pena coordinar con el colegio.'],
+  [/ya tiene \d+ años? y (sigue|todavía)|no ha (mejorado|avanzado)|esperé y (nunca|no) mejor|dijeron que esperara|era normal y esperé/, 'Los errores persisten más allá de lo esperable — el "wait and see" ya no aplica acá, prioriza evaluación formal en vez de seguir esperando.'],
+  [/se burlan|le dicen (rorro|apodo)|vergüenza (de hablar|de leer)|no quiere hablar en clases|evita.*hablar|se avergüenza/, 'Hay impacto psicosocial (burlas, vergüenza, evitación) — no es solo un tema articulatorio, considera el efecto en autoestima y participación escolar al priorizar.'],
+  [/no entiende (bromas|el chiste|ironía)|toma todo literal|no entiende cuando le mienten/, 'El lenguaje figurado/inferencial suele consolidarse recién a los 6-7 años — si es menor, puede ser esperable; si es mayor, vale la pena evaluar pragmática.'],
+  [/no cuenta bien|se pierde contando|no arma bien el cuento|no organiza lo que cuenta/, 'Revisa discurso narrativo: a los 5-6 años se espera presentación + episodio + relaciones causales — compara con lo esperado para su edad.'],
+  [/no arma frases|omite palabras chicas|no usa "el" "la"|le faltan conectores/, 'Podría haber un componente morfosintáctico — revisa uso de palabras función (artículos, preposiciones) y estructura de oraciones para su edad.'],
+];
+
+function edadEnMeses(){
+  const v = document.getElementById('fechaNac').value;
+  if(!v) return null;
+  const hoy = new Date(), nac = new Date(v);
+  let meses = (hoy.getFullYear()-nac.getFullYear())*12 + (hoy.getMonth()-nac.getMonth());
+  if(hoy.getDate() < nac.getDate()) meses--;
+  return meses;
+}
+
+function reglasPorCampos(){
+  const tips = [];
+  const radio = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+
+  if(document.getElementById('diag_tea')?.checked)
+    tips.push('Con diagnóstico de TEA, ajusta tus expectativas de hitos a su perfil específico y prioriza la comunicación funcional por sobre formas "típicas" de lenguaje.');
+
+  if(document.getElementById('diag_sint')?.checked)
+    tips.push('Con síndrome genético diagnosticado, revisa si existen curvas de desarrollo propias de esa condición antes de comparar con hitos típicos.');
+
+  if(document.getElementById('edadGest')?.value === 'prematuro')
+    tips.push('Paciente prematuro: usa la edad corregida (no la cronológica) al comparar con hitos de desarrollo, al menos hasta los 2 años.');
+
+  if(document.getElementById('idioma_otro')?.checked)
+    tips.push('Familia bilingüe: un desfase aparente puede explicarse por exposición dividida entre idiomas — si es posible, evalúa ambos.');
+
+  if(radio('otitis') === 'Recurrente')
+    tips.push('La otitis recurrente puede causar audición fluctuante — si no hay evaluación auditiva reciente, es buen momento para solicitarla.');
+
+  if(radio('antFam') === 'Sí')
+    tips.push('Hay antecedentes familiares de dificultades de lenguaje — documenta bien el patrón (quién, qué tipo) para el informe final.');
+
+  if(document.getElementById('ter_fono')?.checked)
+    tips.push('Ya tuvo terapia fonoaudiológica previa — vale la pena solicitar el informe anterior para no duplicar evaluación.');
+
+  const tipoEsc = radio('tipoEsc');
+  if(tipoEsc === 'Regular con PIE' || tipoEsc === 'Educación especial')
+    tips.push('Está en un programa de integración escolar — coordina con la educadora diferencial o el equipo PIE para alinear objetivos.');
+
+  if(document.getElementById('dif4')?.checked || document.getElementById('alim_papilla')?.checked)
+    tips.push('El rechazo a texturas puede tener un componente sensorial — considera si amerita un enfoque conjunto con terapia ocupacional.');
+
+  return tips;
+}
+
+function toggleWerni(){
+  const p = document.getElementById('werniPanel');
+  p.classList.toggle('show');
+  if(p.classList.contains('show')) generarTipsWerni();
+}
+
+function generarTipsWerni(){
+  const alertas = detectarAlertas();
+  const cont = document.getElementById('werniTips');
+  const nombre = document.getElementById('nombrePaciente').value.trim();
+  const edadTxt = document.getElementById('edadCalc').value;
+
+  const hd = document.getElementById('werniPacienteTxt');
+  if(hd) hd.textContent = nombre ? `Tips para ${nombre.split(' ')[0]}${edadTxt ? ' · '+edadTxt : ''}` : 'Tips clínicos generales';
+
+  let tips = [];
+  let resumen = null;
+
+  if(alertas.length >= 2){
+    resumen = `Hay ${alertas.length} señales de alerta activas a la vez — prioriza coordinar derivaciones en paralelo en lugar de esperar más sesiones.`;
+  }
+
+  alertas.forEach(a=>{
+    const match = WERNI_TIPS_MAP.find(([k]) => a.toLowerCase().includes(k.toLowerCase()));
+    if(match && !tips.includes(match[1])) tips.push(match[1]);
+  });
+
+  const textoLibre = [
+    document.getElementById('motivoConsulta')?.value,
+    document.getElementById('lengObs')?.value,
+    document.getElementById('socObs')?.value,
+    document.getElementById('alimObs')?.value
+  ].filter(Boolean).join(' ').toLowerCase();
+
+  if(textoLibre){
+    WERNI_KEYWORD_MAP.forEach(([regex, tip])=>{
+      if(regex.test(textoLibre) && !tips.includes(tip)) tips.push(tip);
+    });
+  }
+
+  reglasPorCampos().forEach(t=>{ if(!tips.includes(t)) tips.push(t); });
+
+  if(tips.length < 4){
+    const meses = edadEnMeses();
+    if(meses !== null){
+      let tipEdad = null;
+      if(meses < 24) tipEdad = 'Con menos de 2 años, prioriza revisar balbuceo, primeras palabras y gestos comunicativos tempranos.';
+      else if(meses < 48) tipEdad = 'Entre 2 y 4 años, revisa combinación de palabras, vocabulario y juego simbólico.';
+      else if(meses < 72) tipEdad = 'Entre 4 y 6 años, pon atención a inteligibilidad, fonemas tardíos (r, rr) y conciencia fonológica inicial.';
+      else tipEdad = 'En edad escolar, revisa también lectoescritura, comprensión de instrucciones complejas y memoria de trabajo.';
+      if(!tips.includes(tipEdad)) tips.push(tipEdad);
+    }
+  }
+
+  if(tips.length===0 && !resumen){
+    tips = [...WERNI_TIPS_GENERAL].sort(()=>Math.random()-.5).slice(0,3);
+  }
+
+  let html = '';
+  if(resumen) html += `<div class="werni-tip werni-tip-urgent">⚠️ ${resumen}</div>`;
+  html += tips.slice(0,6).map(t=>`<div class="werni-tip">${t}</div>`).join('');
+  cont.innerHTML = html || `<div class="werni-tip">Completa más campos (motivo de consulta, hitos) para recibir sugerencias específicas.</div>`;
+}
+
+const IA_KEY_STORAGE = 'fonoAprende_ia_key_v1';
+
+function abrirConfigIA(){
+  document.getElementById('iaApiKeyInput').value = localStorage.getItem(IA_KEY_STORAGE) || '';
+  document.getElementById('iaConfigBg').classList.add('show');
+}
+function cerrarConfigIA(){ document.getElementById('iaConfigBg').classList.remove('show'); }
+function guardarApiKey(){
+  const val = document.getElementById('iaApiKeyInput').value.trim();
+  if(!val){ toast('Pega tu clave antes de guardar','err'); return; }
+  localStorage.setItem(IA_KEY_STORAGE, val);
+  actualizarEstadoIA();
+  cerrarConfigIA();
+  toast('Clave guardada ✓ Ya puedes usar "Redactar mejor"','ok');
+}
+function borrarApiKey(){
+  localStorage.removeItem(IA_KEY_STORAGE);
+  document.getElementById('iaApiKeyInput').value = '';
+  actualizarEstadoIA();
+  toast('Clave eliminada','ok');
+}
+function actualizarEstadoIA(){
+  const el = document.getElementById('iaConfigEstado');
+  if(!el) return;
+  const activa = !!localStorage.getItem(IA_KEY_STORAGE);
+  el.textContent = activa ? 'Activa ✓' : 'No configurada';
+  el.classList.toggle('active', activa);
+}
+
+const IA_PROMPTS = {
+  anamnesis: 'Mejora la redacción de este motivo de consulta de una anamnesis fonoaudiológica infantil. Usa un tono clínico, profesional y breve, en español de Chile. No inventes datos que no estén en el texto. Responde SOLO con el texto mejorado, sin comentarios ni explicaciones.',
+  observaciones: 'Mejora la redacción de esta observación clínica de una anamnesis fonoaudiológica infantil, con lenguaje técnico-profesional, claro y ordenado. No inventes datos que no estén en el texto. Responde SOLO con el texto mejorado, sin comentarios ni explicaciones.',
+  tareas: 'Mejora la redacción de este plan de acción o recomendaciones para la familia de un paciente fonoaudiológico infantil. Debe ser claro, concreto y fácil de entender para la familia, sin perder rigor clínico. Responde SOLO con el texto mejorado, sin comentarios ni explicaciones.'
+};
+
+async function mejorarRedaccion(textareaId, tipo, btn){
+  const ta = document.getElementById(textareaId);
+  const texto = ta.value.trim();
+  if(!texto){ toast('Escribe algo primero para poder mejorarlo','err'); return; }
+  const apiKey = localStorage.getItem(IA_KEY_STORAGE);
+  if(!apiKey){
+    toast('Configura tu clave de IA primero 🔑','err');
+    abrirConfigIA();
+    return;
+  }
+  const original = btn.innerHTML;
+  btn.innerHTML = '✨ Pensando...';
+  btn.disabled = true;
+  try{
+    const nombre = document.getElementById('nombrePaciente').value.trim();
+    const edad = document.getElementById('edadCalc').value;
+    const sistema = `Eres Werni, asistente clínico de FonoAprende para fonoaudiólogas infantiles. ${IA_PROMPTS[tipo] || IA_PROMPTS.observaciones}${nombre ? ` Paciente: ${nombre}${edad ? ', '+edad : ''}.` : ''}`;
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 500,
+        system: sistema,
+        messages: [{ role: 'user', content: texto }]
+      })
+    });
+    const data = await resp.json();
+    if(resp.ok && data.content && data.content[0]){
+      ta.value = data.content[0].text.trim();
+      tocar();
+      toast('Redacción mejorada con Werni ✨','ok');
+    } else {
+      toast(data.error?.message || 'No se pudo mejorar el texto — revisa tu clave','err');
+    }
+  }catch(e){
+    toast('Error de conexión con la IA','err');
+  }finally{
+    btn.innerHTML = original;
+    btn.disabled = false;
+  }
+}
+
+const THEME_KEY = 'fonoAprende_tema_v1';
+
+function construirResumenPaciente(){
+  const nombre = document.getElementById('nombrePaciente').value.trim() || 'Paciente sin nombre';
+  const edad = document.getElementById('edadCalc').value || 'edad no registrada';
+  const motivo = document.getElementById('motivoConsulta').value.trim();
+  const alertas = detectarAlertas();
+  const tar = resumenTAR();
+  const casbyAgente = document.querySelector('input[name="casby4_agente"]:checked')?.value;
+  const casbyEsquema = document.querySelector('input[name="casby5_esquema"]:checked')?.value;
+  const diagnosticos = ['diag_tea','diag_tdah','diag_sint','diag_neuro'].filter(id=>document.getElementById(id)?.checked);
+
+  let txt = `Paciente: ${nombre}, ${edad}.\n`;
+  if(motivo) txt += `Motivo de consulta (palabras de la familia): "${motivo}"\n`;
+  if(diagnosticos.length) txt += `Diagnósticos previos marcados: ${diagnosticos.join(', ')}\n`;
+  if(alertas.length) txt += `Alertas ya detectadas por el sistema: ${alertas.join('; ')}\n`;
+  if(tar.length) txt += `Errores registrados en el TAR: ${tar.map(f=>`/${f.fonema}/ en "${f.palabra}" (dijo "${f.produccion||'?'}"${f.errores?', '+f.errores:''})`).join('; ')}\n`;
+  if(casbyAgente || casbyEsquema) txt += `Nivel de juego (CASBY): agente=${casbyAgente||'no evaluado'}, esquema=${casbyEsquema||'no evaluado'}\n`;
+  if(!motivo && !alertas.length && !tar.length && !casbyAgente) txt += 'Aún no hay suficiente información registrada en la ficha para un análisis completo.';
+  return txt;
+}
+
+async function analizarConIA(){
+  const apiKey = localStorage.getItem(IA_KEY_STORAGE);
+  if(!apiKey){
+    toast('Configura tu clave de IA primero 🔑','err');
+    abrirConfigIA();
+    return;
+  }
+  const btn = document.getElementById('werniAnalizarBtn');
+  const cont = document.getElementById('werniAnalisisIA');
+  const original = btn.innerHTML;
+  btn.innerHTML = '🧠 Analizando...';
+  btn.disabled = true;
+  try{
+    const resumen = construirResumenPaciente();
+    const sistema = 'Eres Werni, copiloto clínico de fonoaudiólogas infantiles en FonoAprende. Con base en el resumen del paciente que te entregan, responde en español clínico chileno, en máximo 120 palabras: 1) qué destaca clínicamente del caso, 2) hipótesis a considerar (nunca un diagnóstico cerrado), 3) una o dos preguntas de seguimiento útiles para la evaluación. Sé directo y concreto, sin relleno. Deja explícito que es una sugerencia y no un diagnóstico.';
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 400,
+        system: sistema,
+        messages: [{ role: 'user', content: resumen }]
+      })
+    });
+    const data = await resp.json();
+    if(resp.ok && data.content && data.content[0]){
+      cont.innerHTML = `<div class="werni-tip werni-tip-ia">🧠 ${data.content[0].text.trim()}</div>`;
+    } else {
+      toast(data.error?.message || 'No se pudo generar el análisis — revisa tu clave','err');
+    }
+  }catch(e){
+    toast('Error de conexión con la IA','err');
+  }finally{
+    btn.innerHTML = original;
+    btn.disabled = false;
+  }
+}
+const TEMA_LABELS = { teal:'🎨 Estilo teal', pink:'🎨 Estilo rosa', gold:'🎨 Estilo dorado' };
+function aplicarTema(t){
+  document.body.classList.toggle('theme-pink', t==='pink');
+  document.body.classList.toggle('theme-gold', t==='gold');
+  document.getElementById('temaLabel').textContent = TEMA_LABELS[t] || TEMA_LABELS.teal;
+  document.getElementById('dotTeal').classList.toggle('active', t==='teal');
+  document.getElementById('dotPink').classList.toggle('active', t==='pink');
+  document.getElementById('dotGold').classList.toggle('active', t==='gold');
+  localStorage.setItem(THEME_KEY, t);
+}
+function toggleTema(){
+  const actual = document.body.classList.contains('theme-pink') ? 'pink' : document.body.classList.contains('theme-gold') ? 'gold' : 'teal';
+  const siguiente = { teal:'pink', pink:'gold', gold:'teal' };
+  aplicarTema(siguiente[actual]);
+}
+
+function getPacientes(){ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+function setPacientes(arr){ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+function initials(name){
+  if(!name) return '--';
+  const p = name.trim().split(/\s+/);
+  if(p.length>=2) return (p[0][0]+p[1][0]).toUpperCase();
+  return p[0].slice(0,2).toUpperCase();
+}
+function toast(msg, type){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type||'');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function tocar(){ dirty = true; actualizarProgreso(); actualizarMeta(); actualizarIndicadorGuardado(); scheduleAutoSave(); }
+
+function actualizarIndicadorGuardado(){
+  const el = document.getElementById('autoguardadoTxt');
+  if(!el) return;
+  if(!pacienteActualId){ el.textContent=''; el.className='autosave-txt'; return; }
+  if(dirty){ el.textContent='● Cambios sin guardar'; el.className='autosave-txt pending'; return; }
+  if(!lastSavedAt){ el.textContent=''; el.className='autosave-txt'; return; }
+  const seg = Math.floor((Date.now()-lastSavedAt)/1000);
+  let txt;
+  if(seg<10) txt='Guardado ✓ justo ahora';
+  else if(seg<60) txt=`Guardado ✓ hace ${seg}s`;
+  else if(seg<3600) txt=`Guardado ✓ hace ${Math.floor(seg/60)} min`;
+  else txt=`Guardado ✓ hace ${Math.floor(seg/3600)} h`;
+  el.textContent = txt;
+  el.className = 'autosave-txt ok';
+}
+setInterval(actualizarIndicadorGuardado, 5000);
+function scheduleAutoSave(){
+  if(!pacienteActualId) return;
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(()=>{ guardarPaciente(true); }, 1500);
+}
+
+function switchTab(i){
+  try{
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('on'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+    const contenido = document.getElementById('tab-'+i);
+    const boton = document.querySelectorAll('.tab')[i];
+    if(contenido) contenido.classList.add('on');
+    if(boton) boton.classList.add('on');
+    currentTab = i;
+  }catch(e){
+    console.error('Error cambiando de pestaña:', e);
+    toast('No se pudo cambiar de pestaña — recarga la página','err');
+    return;
+  }
+  try{
+    document.querySelector('.page')?.scrollIntoView({behavior:'smooth', block:'start'});
+  }catch(e){
+    console.error('Error al hacer scroll (no crítico):', e);
+  }
+}
+
+document.addEventListener('change', e=>{
+  const input = e.target;
+  if(input.matches('.opt input[type=checkbox]')){
+    input.closest('.opt').classList.toggle('checked', input.checked);
+  }
+  if(input.matches('.opt input[type=radio]')){
+    const name = input.name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r=>{
+      r.closest('.opt').classList.toggle('checked', r.checked);
+    });
+  }
+  if(input.matches('.scale-item input[type=checkbox]')){
+    input.closest('.scale-item').classList.toggle('checked', input.checked);
+  }
+  if(input.matches('.scale-item input[type=radio]')){
+    const name = input.name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r=>{
+      r.closest('.scale-item').classList.toggle('checked', r.checked);
+    });
+  }
+});
+
+function calcularEdad(){
+  const v = document.getElementById('fechaNac').value;
+  if(!v) return;
+  const hoy = new Date(), nac = new Date(v);
+  if(nac > hoy){
+    toast('La fecha de nacimiento no puede ser futura — revisa el dato','err');
+    document.getElementById('edadCalc').value = '—';
+    return;
+  }
+  let a = hoy.getFullYear()-nac.getFullYear(), m = hoy.getMonth()-nac.getMonth();
+  if(m<0){ a--; m+=12; }
+  let out;
+  if(a===0) out = `${m} ${m===1?'mes':'meses'}`;
+  else if(m===0) out = `${a} ${a===1?'año':'años'}`;
+  else out = `${a} ${a===1?'año':'años'} y ${m} ${m===1?'mes':'meses'}`;
+  document.getElementById('edadCalc').value = out;
+  actualizarBadgesTAR();
+}
+function onNombreChange(){
+  const nombre = document.getElementById('nombrePaciente').value || 'Nuevo paciente';
+  document.getElementById('tbNombre').textContent = nombre;
+  document.getElementById('tbAv').textContent = initials(nombre);
+  tocar();
+}
+
+const ALERT_CHECKS = [
+  ['motor1_ret','Desfase en sostén cefálico'],
+  ['motor2_ret','Desfase en sedestación'],
+  ['motor4_ret','Desfase en marcha independiente'],
+  ['leng1_ret','Balbuceo canónico en desfase'],
+  ['leng1_no','Ausencia de balbuceo canónico'],
+  ['leng2_ret','Primeras palabras en desfase'],
+  ['leng2_no','Aún no dice palabras'],
+  ['dif3','Atragantamientos frecuentes al comer'],
+];
+
+const tarData = {
+  bilabiales: { title:'Bilabiales', phonemes:[
+    {phoneme:'B', fon:'b', words:[{word:'Bote',position:'Inicial'},{word:'Cabeza',position:'Media'},{word:'Nube',position:'Final'},{word:'Objeto',position:'Trabada'}]},
+    {phoneme:'P', fon:'p', words:[{word:'Pato',position:'Inicial'},{word:'Zapato',position:'Media'},{word:'Copa',position:'Final'},{word:'Apto',position:'Trabada'}]},
+    {phoneme:'M', fon:'m', words:[{word:'Mano',position:'Inicial'},{word:'Camisa',position:'Media'},{word:'Suma',position:'Final'},{word:'Campo',position:'Trabada'}]}
+  ]},
+  labiodental: { title:'Labiodental', phonemes:[
+    {phoneme:'F', fon:'f', words:[{word:'Foca',position:'Inicial'},{word:'Búfalo',position:'Media'},{word:'Café',position:'Final'},{word:'Aftosa',position:'Trabada'}]}
+  ]},
+  dentales: { title:'Dentales', phonemes:[
+    {phoneme:'D', fon:'d', words:[{word:'Dama',position:'Inicial'},{word:'Cadena',position:'Media'},{word:'Codo',position:'Final'},{word:'Pared',position:'Final'}]},
+    {phoneme:'T', fon:'t', words:[{word:'Tapa',position:'Inicial'},{word:'Botella',position:'Media'},{word:'Mata',position:'Final'},{word:'Etna',position:'Trabada'}]}
+  ]},
+  alveolares: { title:'Alveolares', phonemes:[
+    {phoneme:'S', fon:'s', words:[{word:'Sapo',position:'Inicial'},{word:'Cocina',position:'Media'},{word:'Taza',position:'Final'},{word:'Pasto',position:'Trabada'}]},
+    {phoneme:'N', fon:'n', words:[{word:'Nido',position:'Inicial'},{word:'Panera',position:'Media'},{word:'Maní',position:'Final'},{word:'Canto',position:'Trabada'}]},
+    {phoneme:'L', fon:'l', words:[{word:'Luna',position:'Inicial'},{word:'Caluga',position:'Media'},{word:'Pala',position:'Final'},{word:'Dulce',position:'Trabada'}]},
+    {phoneme:'R', fon:'r', words:[{word:'Rosa',position:'Inicial'},{word:'Poroto',position:'Media'},{word:'Coro',position:'Final'},{word:'Torta',position:'Trabada'}]},
+    {phoneme:'RR', fon:'rr', words:[{word:'Carroza',position:'Media'},{word:'Carro',position:'Media'},{word:'Perro',position:'Final'}]}
+  ]},
+  palatales: { title:'Palatales', phonemes:[
+    {phoneme:'Y', fon:'y', words:[{word:'Llave',position:'Inicial'},{word:'Payaso',position:'Media'},{word:'Malla',position:'Final'}]},
+    {phoneme:'Ñ', fon:'ñ', words:[{word:'Ñato',position:'Inicial'},{word:'Puñete',position:'Media'},{word:'Caña',position:'Final'}]},
+    {phoneme:'CH', fon:'ch', words:[{word:'Chala',position:'Inicial'},{word:'Lechuga',position:'Media'},{word:'Noche',position:'Final'}]}
+  ]},
+  velares: { title:'Velares', phonemes:[
+    {phoneme:'K', fon:'k', words:[{word:'Casa',position:'Inicial'},{word:'Paquete',position:'Media'},{word:'Taco',position:'Final'},{word:'Acto',position:'Trabada'}]},
+    {phoneme:'G', fon:'g', words:[{word:'Gato',position:'Inicial'},{word:'Laguna',position:'Media'},{word:'Jugo',position:'Final'},{word:'Signo',position:'Trabada'}]},
+    {phoneme:'J', fon:'j', words:[{word:'José',position:'Inicial'},{word:'Tejido',position:'Media'},{word:'Caja',position:'Final'},{word:'Reloj',position:'Final'}]}
+  ]},
+  diptongosvocalicos: { title:'Dífonos Vocálicos', phonemes:[
+    {phoneme:'IA', fon:'ia', words:[{word:'Piano',position:'IA'}]},
+    {phoneme:'AI', fon:'ai', words:[{word:'Vaina',position:'AI'}]},
+    {phoneme:'IO', fon:'io', words:[{word:'Violín',position:'IO'}]},
+    {phoneme:'AU', fon:'au', words:[{word:'Auto',position:'AU'}]},
+    {phoneme:'IU', fon:'iu', words:[{word:'Diuca',position:'IU'}]},
+    {phoneme:'UI', fon:'ui', words:[{word:'Fui',position:'UI'}]}
+  ]},
+  diptongoconsonanticos: { title:'Dífonos Consonánticos', phonemes:[
+    {phoneme:'BL', fon:'bl', words:[{word:'Tabla',position:'BL'}]},
+    {phoneme:'GL', fon:'gl', words:[{word:'Regla',position:'GL'}]},
+    {phoneme:'PR', fon:'pr', words:[{word:'Premio',position:'PR'}]},
+    {phoneme:'CL', fon:'cl', words:[{word:'Clavo',position:'CL'}]},
+    {phoneme:'BR', fon:'br', words:[{word:'Brazo',position:'BR'}]},
+    {phoneme:'TL', fon:'tl', words:[{word:'Atlas',position:'TL'}]},
+    {phoneme:'FL', fon:'fl', words:[{word:'Flecha',position:'FL'}]},
+    {phoneme:'FR', fon:'fr', words:[{word:'Fruta',position:'FR'}]},
+    {phoneme:'GR', fon:'gr', words:[{word:'Tigre',position:'GR'},{word:'Crema',position:'CR'}]},
+    {phoneme:'DR', fon:'dr', words:[{word:'Dragón',position:'DR'}]},
+    {phoneme:'PL', fon:'pl', words:[{word:'Plato',position:'PL'}]}
+  ]},
+  polisilabicas: { title:'Palabras Polisilábicas', phonemes:[
+    {phoneme:'Polisilábicas', fon:null, words:[{word:'Carabinero',position:'Polisilábica'},{word:'Panadería',position:'Polisilábica'},{word:'Caperucita',position:'Polisilábica'},{word:'Ametralladora',position:'Polisilábica'},{word:'Helicóptero',position:'Polisilábica'},{word:'Bicicleta',position:'Polisilábica'}]}
+  ]},
+  frases: { title:'Frases', phonemes:[
+    {phoneme:'Frases', fon:null, words:[{word:'El perro salta',position:'Frase 1'},{word:'La niña rubia come',position:'Frase 2'},{word:'Ana fue al jardín con su gatita',position:'Frase 3'},{word:'La guagua lloraba porque tenía hambre',position:'Frase 4'},{word:'El mono que estaba dentro de la jaula se perdió',position:'Frase 5'},{word:'Juanito se metió debajo de la cama para que no lo pillara su mamá',position:'Frase 6'}]}
+  ]}
+};
+
+const normasSusanibar = {
+  24: ['a','o','u','e','i'],
+  36: ['m','n','ñ','p','t','k','b','d','g','f','s','j','y','ch','l','ia','io','ie','ua','ue','ei','ai','ui','iu'],
+  48: ['r','au','pl','bl'],
+  60: ['rr','fl','cl','gl','br','fr','pr','cr','gr','tr','dr']
+};
+const phonemeAcquisitionAge = {};
+Object.keys(normasSusanibar).forEach(meses=>{
+  normasSusanibar[meses].forEach(fon=>{ phonemeAcquisitionAge[fon] = parseInt(meses); });
+});
+
+function tarId(catKey,pIdx,wIdx,campo){ return `tar_${catKey}_${pIdx}_${wIdx}_${campo}`; }
+
+function badgeEdadFonema(fon){
+  if(!fon) return {texto:'', clase:''};
+  const edadAdq = phonemeAcquisitionAge[fon.toLowerCase()];
+  if(edadAdq === undefined) return {texto:'', clase:''};
+  const a = Math.floor(edadAdq/12), m = edadAdq%12;
+  const edadTxt = `${a}a${m ? ' '+m+'m' : ''}`;
+  const meses = edadEnMeses();
+  if(meses === null) return {texto:`Se adquiere a los ${edadTxt}`, clase:'tar-badge-neutro'};
+  if(meses >= edadAdq) return {texto:`✅ Ya adquirido (${edadTxt})`, clase:'tar-badge-ok'};
+  return {texto:`🔵 Aún en desarrollo (${edadTxt})`, clase:'tar-badge-desarrollo'};
+}
+
+function actualizarBadgesTAR(){
+  Object.keys(tarData).forEach(catKey=>{
+    tarData[catKey].phonemes.forEach((p,pIdx)=>{
+      const el = document.getElementById(`tar-badge-${catKey}-${pIdx}`);
+      if(!el) return;
+      const {texto,clase} = badgeEdadFonema(p.fon);
+      el.textContent = texto;
+      el.className = 'tar-badge ' + clase;
+    });
+  });
+}
+
+function generarTAR(){
+  const cont = document.getElementById('tarContainer');
+  if(!cont) return;
+  let html = '';
+  Object.keys(tarData).forEach(catKey=>{
+    const cat = tarData[catKey];
+    html += `<div class="section tar-section"><div class="section-title">${cat.title}</div><div class="tar-table-wrap"><table class="tar-table"><thead><tr><th>Palabra</th><th>Posición</th><th>¿Qué dijo?</th><th>✅</th><th>Tipo de error</th></tr></thead><tbody>`;
+    cat.phonemes.forEach((p,pIdx)=>{
+      html += `<tr class="tar-phoneme-row"><td colspan="5"><span class="tar-phoneme-label">/${p.phoneme}/</span><span class="tar-badge" id="tar-badge-${catKey}-${pIdx}"></span></td></tr>`;
+      p.words.forEach((w,wIdx)=>{
+        const base = tarId(catKey,pIdx,wIdx,'');
+        html += `<tr>
+          <td class="tar-palabra">${w.word}</td>
+          <td class="tar-pos">${w.position}</td>
+          <td><input type="text" id="${base}produccion" class="tar-input" oninput="tocar()"></td>
+          <td class="tar-correcto"><input type="checkbox" id="${base}correcto" onchange="toggleTarCorrecto(this)"></td>
+          <td class="tar-errores" id="${base}errores">
+            <label class="tar-err-chip"><input type="checkbox" id="${base}omision" onchange="tocar()">Omisión</label>
+            <label class="tar-err-chip"><input type="checkbox" id="${base}sustitucion" onchange="tocar()">Sustitución</label>
+            <label class="tar-err-chip"><input type="checkbox" id="${base}distorsion" onchange="tocar()">Distorsión</label>
+            <label class="tar-err-chip"><input type="checkbox" id="${base}adicion" onchange="tocar()">Adición</label>
+          </td>
+        </tr>`;
+      });
+    });
+    html += `</tbody></table></div></div>`;
+  });
+  cont.innerHTML = html;
+  actualizarBadgesTAR();
+}
+
+function toggleTarNoAplica(chk){
+  const cont = document.getElementById('tarContainer');
+  cont.classList.toggle('tar-disabled', chk.checked);
+  cont.querySelectorAll('input').forEach(i=>i.disabled = chk.checked);
+  tocar();
+}
+function toggleCasbyNoAplica(chk){
+  const cont = document.getElementById('casbyContenido');
+  cont.classList.toggle('tar-disabled', chk.checked);
+  cont.querySelectorAll('input, textarea').forEach(i=>i.disabled = chk.checked);
+  tocar();
+}
+
+function toggleTarCorrecto(chk){
+  const row = chk.closest('tr');
+  const input = row.querySelector('.tar-input');
+  const errCell = row.querySelector('.tar-errores');
+  if(chk.checked){
+    input.value=''; input.disabled = true;
+    errCell.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);
+    errCell.classList.add('tar-err-off');
+  } else {
+    input.disabled = false;
+    errCell.classList.remove('tar-err-off');
+  }
+  tocar();
+}
+
+function alertasTAR(){
+  if(document.getElementById('tar_no_aplica')?.checked) return [];
+  const meses = edadEnMeses();
+  if(meses === null) return [];
+  const alertas = [];
+  const vistos = new Set();
+  Object.keys(tarData).forEach(catKey=>{
+    tarData[catKey].phonemes.forEach((p,pIdx)=>{
+      if(!p.fon) return;
+      const fon = p.fon.toLowerCase();
+      const edadAdq = phonemeAcquisitionAge[fon];
+      if(edadAdq === undefined || meses < edadAdq) return;
+      let hayError = false;
+      p.words.forEach((w,wIdx)=>{
+        const base = tarId(catKey,pIdx,wIdx,'');
+        const correcto = document.getElementById(base+'correcto')?.checked;
+        const prod = document.getElementById(base+'produccion')?.value?.trim();
+        const errMarcado = ['omision','sustitucion','distorsion','adicion'].some(t=>document.getElementById(base+t)?.checked);
+        if(!correcto && (errMarcado || (prod && prod.toLowerCase() !== w.word.toLowerCase()))) hayError = true;
+      });
+      if(hayError && !vistos.has(fon)){
+        vistos.add(fon);
+        const a = Math.floor(edadAdq/12), m = edadAdq%12;
+        const edadTxt = `${a}a${m ? ' '+m+'m' : ''}`;
+        alertas.push(`Fonema /${p.phoneme}/ debería estar adquirido (${edadTxt} según Susanibar) y presenta error en el TAR`);
+      }
+    });
+  });
+  return alertas;
+}
+
+function resumenTAR(){
+  if(document.getElementById('tar_no_aplica')?.checked) return [];
+  const filas = [];
+  const nombresError = {omision:'Omisión',sustitucion:'Sustitución',distorsion:'Distorsión',adicion:'Adición'};
+  Object.keys(tarData).forEach(catKey=>{
+    tarData[catKey].phonemes.forEach((p,pIdx)=>{
+      p.words.forEach((w,wIdx)=>{
+        const base = tarId(catKey,pIdx,wIdx,'');
+        const correcto = document.getElementById(base+'correcto')?.checked;
+        const prod = document.getElementById(base+'produccion')?.value?.trim();
+        const errs = Object.keys(nombresError).filter(t=>document.getElementById(base+t)?.checked);
+        if(!correcto && (prod || errs.length)){
+          filas.push({fonema:p.phoneme, palabra:w.word, produccion:prod, errores:errs.map(e=>nombresError[e]).join(', ')});
+        }
+      });
+    });
+  });
+  return filas;
+}
+
+function detectarAlertas(){
+  const alertas = [];
+  ALERT_CHECKS.forEach(([id,msg])=>{
+    const el = document.getElementById(id);
+    if(el && el.checked) alertas.push(msg);
+  });
+  const vocMuy = document.querySelector('input[name=vocabulario]:checked');
+  if(vocMuy && vocMuy.value.includes('Muy limitado')) alertas.push('Vocabulario muy limitado (<10 palabras)');
+  const inteli = document.querySelector('input[name=inteligibilidad]:checked');
+  if(inteli && inteli.value==='≤25%') alertas.push('Inteligibilidad del habla muy baja (≤25%)');
+  const visual = document.querySelector('input[name=visual]:checked');
+  if(visual && visual.value==='Evitativo') alertas.push('Contacto visual evitativo');
+  const aud = document.querySelector('input[name=auditivo]:checked');
+  if(aud && aud.value==='Con problema') alertas.push('Problema auditivo identificado');
+  if(aud && aud.value==='No evaluado') alertas.push('Audición nunca evaluada — se recomienda derivar');
+  alertas.push(...alertasTAR());
+
+  const banner = document.getElementById('alertBanner');
+  const content = document.getElementById('alertContent');
+  if(alertas.length){
+    banner.classList.add('show');
+    content.innerHTML = alertas.map(a=>`<div class="alert-item">${a}</div>`).join('');
+  } else {
+    banner.classList.remove('show');
+    content.innerHTML='';
+  }
+  return alertas;
+}
+
+function actualizarProgreso(){
+  let completados=0, total=0;
+  const casbyNoAplica = document.getElementById('casby_no_aplica')?.checked;
+  document.querySelectorAll('.page input[type=text]:not([readonly]):not(#tarContainer input), .page input[type=date], .page input[type=tel], .page input[type=email], .page textarea:not(#tarContainer textarea)').forEach(c=>{
+    if(casbyNoAplica && c.closest('#casbyContenido')) return;
+    total++; if(c.value.trim()) completados++;
+  });
+  document.querySelectorAll('.page select').forEach(c=>{ total++; if(c.value) completados++; });
+  const radioGroups = new Set();
+  document.querySelectorAll('.page input[type=radio]').forEach(r=>{
+    if(casbyNoAplica && r.closest('#casbyContenido')) return;
+    radioGroups.add(r.name);
+  });
+  radioGroups.forEach(name=>{ total++; if(document.querySelector(`input[name="${name}"]:checked`)) completados++; });
+  const checks = document.querySelectorAll('.page input[type=checkbox]:not(#tarContainer input)');
+  checks.forEach(c=>{
+    if(casbyNoAplica && c.closest('#casbyContenido')) return;
+    total++; if(c.checked) completados++;
+  });
+  const pct = total ? Math.min(100, Math.round(completados/total*100)) : 0;
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progPct').textContent = pct+'%';
+  detectarAlertas();
+}
+
+function recogerDatos(){
+  const d={};
+  document.querySelectorAll('.page input[type=text], .page input[type=date], .page input[type=tel], .page input[type=email], .page textarea').forEach(i=>{ if(i.id) d[i.id]=i.value; });
+  document.querySelectorAll('.page input[type=checkbox]').forEach(c=>{ if(c.id) d[c.id]=c.checked; });
+  document.querySelectorAll('.page input[type=radio]:checked').forEach(r=>{ d['radio_'+r.name]=r.value; });
+  document.querySelectorAll('.page select').forEach(s=>{ if(s.id) d[s.id]=s.value; });
+  Object.keys(d).forEach(k=>{
+    if(k.startsWith('tar_') && (d[k]===false || d[k]==='')) delete d[k];
+  });
+  return d;
+}
+function limpiarFormulario(){
+  document.querySelectorAll('.page input[type=text], .page input[type=date], .page input[type=tel], .page input[type=email], .page textarea').forEach(i=>i.value='');
+  document.querySelectorAll('.page input[type=checkbox], .page input[type=radio]').forEach(i=>{ i.checked=false; const o=i.closest('.opt, .scale-item'); if(o) o.classList.remove('checked'); });
+  document.querySelectorAll('.page select').forEach(s=>s.value='');
+  document.querySelectorAll('.tar-input').forEach(i=>i.disabled=false);
+  document.querySelectorAll('.tar-errores').forEach(e=>e.classList.remove('tar-err-off'));
+  ['tarContainer','casbyContenido'].forEach(cid=>{
+    const cont = document.getElementById(cid);
+    if(!cont) return;
+    cont.classList.remove('tar-disabled');
+    cont.querySelectorAll('input, textarea').forEach(i=>i.disabled=false);
+  });
+  document.getElementById('fechaEval').value = new Date().toISOString().split('T')[0];
+}
+function cargarDatos(d){
+  Object.keys(d).forEach(key=>{
+    if(key.startsWith('radio_')){
+      const name = key.slice(6);
+      const val = d[key];
+      const el = document.querySelector(`input[name="${name}"][value="${CSS.escape(val)}"]`);
+      if(el){ el.checked=true; el.closest('.opt, .scale-item')?.classList.add('checked'); }
+      return;
+    }
+    const el = document.getElementById(key);
+    if(!el) return;
+    if(el.type==='checkbox'){ el.checked = !!d[key]; if(el.checked) el.closest('.opt, .scale-item')?.classList.add('checked'); }
+    else el.value = d[key];
+  });
+  document.querySelectorAll('.tar-correcto input[type=checkbox]:checked').forEach(chk=>{
+    const row = chk.closest('tr');
+    row.querySelector('.tar-input').disabled = true;
+    row.querySelector('.tar-errores').classList.add('tar-err-off');
+  });
+  actualizarProgreso();
+}
+
+function guardarPaciente(silencioso){
+  const nombre = document.getElementById('nombrePaciente').value.trim();
+  if(!nombre){ if(!silencioso) toast('Escribe el nombre del paciente antes de guardar','err'); return; }
+  let pacientes = getPacientes();
+  const existente = pacientes.find(p=>p.id===pacienteActualId);
+  const paciente = {
+    id: pacienteActualId || (Date.now()+'_'+Math.random().toString(36).slice(2,7)),
+    nombre,
+    fechaGuardado: new Date().toISOString(),
+    datos: recogerDatos(),
+    alertas: detectarAlertas(),
+    archivado: existente ? !!existente.archivado : false
+  };
+  const idx = pacientes.findIndex(p=>p.id===paciente.id);
+  if(idx!==-1) pacientes[idx]=paciente; else pacientes.push(paciente);
+  setPacientes(pacientes);
+  pacienteActualId = paciente.id;
+  dirty = false;
+  lastSavedAt = Date.now();
+  actualizarIndicadorGuardado();
+  document.getElementById('btnEliminar').style.display='flex';
+  actualizarBotonArchivar();
+  renderLista();
+  if(!silencioso) toast('Paciente guardado correctamente ✓','ok');
+}
+
+function resetFormState(){
+  pacienteActualId = null;
+  limpiarFormulario();
+  actualizarBadgesTAR();
+  dirty = false;
+  lastSavedAt = null;
+  actualizarTopbar();
+  actualizarIndicadorGuardado();
+  document.getElementById('btnEliminar').style.display='none';
+  actualizarBotonArchivar();
+  switchTab(0);
+  renderLista();
+  cerrarSidebarSiAngosto();
+}
+function cargarPacienteInner(id){
+  const p = getPacientes().find(x=>x.id===id);
+  if(!p) return;
+  pacienteActualId = id;
+  limpiarFormulario();
+  document.getElementById('nombrePaciente').value = p.nombre;
+  cargarDatos(p.datos);
+  actualizarBadgesTAR();
+  if(document.getElementById('tar_no_aplica').checked) toggleTarNoAplica(document.getElementById('tar_no_aplica'));
+  if(document.getElementById('casby_no_aplica').checked) toggleCasbyNoAplica(document.getElementById('casby_no_aplica'));
+  dirty = false;
+  lastSavedAt = p.fechaGuardado ? new Date(p.fechaGuardado).getTime() : Date.now();
+  actualizarTopbar();
+  actualizarIndicadorGuardado();
+  document.getElementById('btnEliminar').style.display='flex';
+  actualizarBotonArchivar();
+  switchTab(0);
+  renderLista();
+  cerrarSidebarSiAngosto();
+}
+
+function guardIfDirty(proceed){
+  if(!dirty){ proceed(); return; }
+  abrirModal(
+    'Tienes cambios sin guardar',
+    'Si continúas, se perderán los cambios hechos en la ficha actual. ¿Quieres continuar de todas formas?',
+    ()=>{ dirty=false; cerrarModal(); proceed(); },
+    'Continuar sin guardar', 'btn-warn'
+  );
+}
+
+function cargarPaciente(id){
+  if(id === pacienteActualId) return;
+  guardIfDirty(()=> cargarPacienteInner(id));
+}
+function nuevaAnamnesis(){
+  guardIfDirty(()=>{ resetFormState(); document.getElementById('nombrePaciente').focus(); });
+}
+function confirmarEliminar(){
+  if(!pacienteActualId) return;
+  const nombre = document.getElementById('nombrePaciente').value || 'este paciente';
+  abrirModal('¿Eliminar paciente?', `Se eliminará "${nombre}" y todos sus datos de forma permanente.`, ()=>{
+    let pacientes = getPacientes().filter(p=>p.id!==pacienteActualId);
+    setPacientes(pacientes);
+    resetFormState();
+    toast('Paciente eliminado','ok');
+    cerrarModal();
+  }, 'Eliminar', 'btn-danger');
+}
+function eliminarDesdeSidebar(id, ev){
+  ev.stopPropagation();
+  const p = getPacientes().find(x=>x.id===id);
+  abrirModal('¿Eliminar paciente?', `Se eliminará "${p?.nombre||''}" y todos sus datos de forma permanente.`, ()=>{
+    let pacientes = getPacientes().filter(x=>x.id!==id);
+    setPacientes(pacientes);
+    if(pacienteActualId===id) resetFormState(); else renderLista();
+    toast('Paciente eliminado','ok');
+    cerrarModal();
+  }, 'Eliminar', 'btn-danger');
+}
+function abrirModal(title, text, onConfirm, btnLabel, btnClass){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent = text;
+  const btn = document.getElementById('modalConfirmBtn');
+  btn.textContent = btnLabel || 'Eliminar';
+  btn.className = 'btn ' + (btnClass || 'btn-danger');
+  btn.onclick = onConfirm;
+  document.getElementById('modalBg').classList.add('show');
+}
+function cerrarModal(){ document.getElementById('modalBg').classList.remove('show'); }
+
+window.addEventListener('beforeunload', e=>{
+  if(dirty){ e.preventDefault(); e.returnValue=''; }
+});
+
+function actualizarMeta(){
+  const nombre = document.getElementById('nombrePaciente').value.trim();
+  const edad = document.getElementById('edadCalc').value;
+  const evalF = document.getElementById('fechaEval').value;
+  let meta = [];
+  if(edad) meta.push(edad);
+  if(evalF) meta.push('Evaluación: '+new Date(evalF).toLocaleDateString('es-CL'));
+  document.getElementById('tbMeta').textContent = nombre ? (meta.join(' · ') || 'Completa la ficha para comenzar') : 'Crea tu primer paciente para comenzar';
+}
+function actualizarTopbar(){
+  const nombre = document.getElementById('nombrePaciente').value.trim();
+  document.getElementById('tbNombre').textContent = nombre || '¡Hola! 👋';
+  document.getElementById('tbAv').textContent = nombre ? initials(nombre) : '🌱';
+  actualizarMeta();
+  actualizarProgreso();
+}
+
+let filtroLista = 'activos';
+function cambiarFiltroLista(f){
+  filtroLista = f;
+  document.getElementById('filtroActivos').classList.toggle('active', f==='activos');
+  document.getElementById('filtroArchivados').classList.toggle('active', f==='archivados');
+  renderLista();
+}
+function renderLista(){
+  const q = (document.getElementById('buscarPaciente').value||'').toLowerCase();
+  const todos = getPacientes();
+  const base = todos.filter(p => filtroLista==='archivados' ? !!p.archivado : !p.archivado);
+  let pacientes = base.sort((a,b)=> new Date(b.fechaGuardado)-new Date(a.fechaGuardado));
+  document.getElementById('contadorPac').textContent = pacientes.length;
+  if(q) pacientes = pacientes.filter(p=>p.nombre.toLowerCase().includes(q));
+  const list = document.getElementById('listaPacientes');
+  if(!pacientes.length){
+    let vacio;
+    if(q) vacio = 'No se encontraron pacientes.';
+    else if(filtroLista==='archivados') vacio = 'No tienes pacientes archivados.<br>Los que archives aparecerán aquí — nunca se borran solos.';
+    else vacio = 'Aún no tienes pacientes guardados.<br>Crea el primero con el botón de arriba.';
+    list.innerHTML = `<div class="sb-empty">${vacio}</div>`;
+    return;
+  }
+  list.innerHTML = pacientes.map(p=>{
+    const on = p.id===pacienteActualId ? 'on':'';
+    const edad = p.datos?.edadCalc || '';
+    const alertCount = (p.alertas||[]).length;
+    return `<div class="p-card ${on}" onclick="cargarPaciente('${p.id}')">
+      <div class="p-av">${initials(p.nombre)}</div>
+      <div class="p-info">
+        <div class="p-name">${p.nombre}</div>
+        <div class="p-sub">${edad || 'Sin edad'}</div>
+      </div>
+      <div class="p-right">
+        ${alertCount? '<div class="p-alert" title="'+alertCount+' señal(es) de alerta"></div>' : ''}
+        <button class="p-archive" title="${p.archivado?'Restaurar a Activos':'Archivar'}" onclick="toggleArchivarDesdeSidebar('${p.id}', event)">${p.archivado ? '📤' : '📦'}</button>
+        <button class="p-del" title="Eliminar paciente" onclick="eliminarDesdeSidebar('${p.id}', event)">
+          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192Z"/></svg>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleArchivarDesdeSidebar(id, ev){
+  ev.stopPropagation();
+  let pacientes = getPacientes();
+  const idx = pacientes.findIndex(p=>p.id===id);
+  if(idx===-1) return;
+  pacientes[idx].archivado = !pacientes[idx].archivado;
+  setPacientes(pacientes);
+  toast(pacientes[idx].archivado ? 'Paciente archivado ✓ (sigue disponible en 📦 Archivados)' : 'Paciente restaurado a Activos ✓', 'ok');
+  if(id===pacienteActualId) actualizarBotonArchivar();
+  renderLista();
+}
+function archivarActual(){
+  if(!pacienteActualId){ toast('Primero guarda el paciente','err'); return; }
+  toggleArchivarSinEvento(pacienteActualId);
+}
+function toggleArchivarSinEvento(id){
+  let pacientes = getPacientes();
+  const idx = pacientes.findIndex(p=>p.id===id);
+  if(idx===-1) return;
+  pacientes[idx].archivado = !pacientes[idx].archivado;
+  setPacientes(pacientes);
+  toast(pacientes[idx].archivado ? 'Paciente archivado ✓ (sigue disponible en 📦 Archivados)' : 'Paciente restaurado a Activos ✓', 'ok');
+  actualizarBotonArchivar();
+  renderLista();
+}
+function actualizarBotonArchivar(){
+  const btn = document.getElementById('btnArchivar');
+  if(!btn) return;
+  if(!pacienteActualId){ btn.style.display='none'; return; }
+  const p = getPacientes().find(x=>x.id===pacienteActualId);
+  btn.style.display='flex';
+  btn.innerHTML = p?.archivado
+    ? '<span>📤</span><span>Restaurar</span>'
+    : '<span>📦</span><span>Archivar</span>';
+}
+
+function exportarBackup(){
+  const pacientes = getPacientes();
+  if(!pacientes.length){ toast('No hay pacientes para exportar','err'); return; }
+  const blob = new Blob([JSON.stringify(pacientes,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `fonoaprende_backup_${new Date().toISOString().split('T')[0]}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('Respaldo exportado ✓','ok');
+}
+function importarBackup(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const imported = JSON.parse(e.target.result);
+      if(!Array.isArray(imported)) throw new Error();
+      const existentes = getPacientes();
+      const ids = new Set(existentes.map(p=>p.id));
+      const nuevos = imported.filter(p=>!ids.has(p.id));
+      setPacientes([...existentes, ...nuevos]);
+      renderLista();
+      toast(`${nuevos.length} paciente(s) importado(s) ✓`,'ok');
+    }catch(err){ toast('Archivo de respaldo inválido','err'); }
+  };
+  reader.readAsText(file);
+  ev.target.value='';
+}
+
+function imprimirInforme(){
+  if(!document.getElementById('nombrePaciente').value.trim()){ toast('Ingresa el nombre del paciente primero','err'); return; }
+  document.getElementById('printReport').innerHTML = generarInforme();
+  window.print();
+}
+function descargarInforme(){
+  const nombre = document.getElementById('nombrePaciente').value.trim();
+  if(!nombre){ toast('Ingresa el nombre del paciente primero','err'); return; }
+  const cuerpo = generarInforme();
+  const doc = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Informe · ${nombre}</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#F3F0F8;padding:28px;margin:0;color:#38385A}
+.doc{max-width:820px;margin:0 auto;background:#fff;padding:36px;border-radius:16px;box-shadow:0 10px 40px rgba(56,56,90,.12)}
+.p-header{background:linear-gradient(135deg,#6BC5D2,#C0AADC);color:#fff;padding:24px 30px;border-radius:14px;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.p-header h1{font-size:19px;margin:0 0 3px}
+.p-header .sub{font-size:12px;opacity:.95}
+.p-header-date{margin-left:auto;font-size:12px;opacity:.92;text-align:right;text-transform:capitalize;flex-shrink:0}
+.p-alert{background:#FFF3D6;border-left:4px solid #E8A33D;padding:14px 16px;margin-bottom:20px;border-radius:8px}
+.p-alert-title{color:#8B6914;font-weight:700;margin-bottom:8px}
+.p-alert-item{color:#8B6914;margin-bottom:4px;padding-left:16px;position:relative;font-size:13px}
+.p-alert-item:before{content:"•";position:absolute;left:0}
+.p-section{margin-bottom:20px}
+.p-section-title{color:#6BC5D2;font-size:15px;font-weight:700;margin-bottom:10px;padding-bottom:5px;border-bottom:1.5px solid #E8D4F0}
+.p-sub{margin-left:12px;margin-bottom:10px;font-size:13.5px}
+.p-sub-title{color:#7A7A9C;font-size:13px;font-weight:600;margin-bottom:4px}
+.p-fval{color:#38385A;line-height:1.55}
+.p-flabel{font-weight:600;color:#38385A}
+.p-footer{margin-top:30px;padding-top:16px;border-top:1.5px solid #eee;text-align:center;color:#6BC5D2;font-weight:700;font-size:12px}
+.p-confid{color:#999;font-weight:500;font-size:10px;margin-top:8px;text-transform:uppercase;letter-spacing:.04em}
+.dl-note{max-width:820px;margin:0 auto 14px;text-align:center;font-size:12px;color:#9a99b3}
+@media print{ body{background:#fff;padding:0} .doc{box-shadow:none;border-radius:0} .dl-note{display:none} }
+</style>
+</head>
+<body>
+<p class="dl-note">Este archivo se generó con FonoAprende · Anamnesis Infantil Pro. Usa Ctrl+P (o Cmd+P) para guardarlo como PDF.</p>
+<div class="doc">${cuerpo}</div>
+</body>
+</html>`;
+  const blob = new Blob([doc], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Informe_${nombre.replace(/\s+/g,'_')}_${new Date().toISOString().split('T')[0]}.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Informe descargado ✓','ok');
+}
+function generarInforme(){
+  const d = recogerDatos();
+  const nombre = document.getElementById('nombrePaciente').value || 'Sin nombre';
+  const evaluador = document.getElementById('nombreEvaluador').value || '[Nombre del profesional]';
+  const registro = document.getElementById('registroEvaluador').value;
+  const alertas = detectarAlertas();
+  const rd = k => d['radio_'+k] || '';
+
+  let html = `<div class="p-header">
+    <div><h1>Informe Anamnésico Fonoaudiológico</h1><div class="sub">Evaluación Infantil Completa</div></div>
+    <div class="p-header-date">${new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'long',year:'numeric'})}</div>
+  </div>`;
+
+  html += `<div class="p-section"><div class="p-section-title">I. Identificación</div>
+    <div class="p-sub"><span class="p-flabel">Nombre:</span> <span class="p-fval">${nombre}</span></div>
+    ${d.fechaNac?`<div class="p-sub"><span class="p-flabel">Fecha nacimiento:</span> <span class="p-fval">${new Date(d.fechaNac).toLocaleDateString('es-CL')}</span></div>`:''}
+    ${d.edadCalc?`<div class="p-sub"><span class="p-flabel">Edad:</span> <span class="p-fval">${d.edadCalc}</span></div>`:''}
+    ${d.fechaEval?`<div class="p-sub"><span class="p-flabel">Fecha evaluación:</span> <span class="p-fval">${new Date(d.fechaEval).toLocaleDateString('es-CL')}</span></div>`:''}
+    <div class="p-sub"><span class="p-flabel">Evaluador/a:</span> <span class="p-fval">${evaluador}</span></div>
+    ${registro?`<div class="p-sub"><span class="p-flabel">Registro profesional:</span> <span class="p-fval">${registro}</span></div>`:''}
+  </div>`;
+
+  if(d.motivoConsulta) html += `<div class="p-section"><div class="p-section-title">II. Motivo de consulta</div><div class="p-fval">${d.motivoConsulta}</div></div>`;
+
+  if(alertas.length) html += `<div class="p-alert"><div class="p-alert-title">⚠️ Señales de alerta</div>${alertas.map(a=>`<div class="p-alert-item">${a}</div>`).join('')}</div>`;
+
+  if(rd('embarazo')||d.embDetalle||rd('parto')||d.semPrem||d.peso||d.apgar||rd('hosp')||d.hospDetalle){
+    html += `<div class="p-section"><div class="p-section-title">III. Antecedentes perinatales</div>`;
+    if(rd('embarazo')) html += `<div class="p-sub"><span class="p-flabel">Embarazo:</span> <span class="p-fval">${rd('embarazo')}</span></div>`;
+    if(d.embDetalle) html += `<div class="p-sub"><span class="p-flabel">Complicaciones:</span> <span class="p-fval">${d.embDetalle}</span></div>`;
+    if(rd('parto')) html += `<div class="p-sub"><span class="p-flabel">Tipo de parto:</span> <span class="p-fval">${rd('parto')}</span></div>`;
+    if(d.semPrem) html += `<div class="p-sub"><span class="p-flabel">Semanas (si prematuro):</span> <span class="p-fval">${d.semPrem}</span></div>`;
+    if(d.peso) html += `<div class="p-sub"><span class="p-flabel">Peso al nacer:</span> <span class="p-fval">${d.peso} g</span></div>`;
+    if(d.apgar) html += `<div class="p-sub"><span class="p-flabel">APGAR:</span> <span class="p-fval">${d.apgar}</span></div>`;
+    if(rd('hosp')) html += `<div class="p-sub"><span class="p-flabel">Hospitalización neonatal:</span> <span class="p-fval">${rd('hosp')}</span></div>`;
+    if(d.hospDetalle) html += `<div class="p-sub"><div class="p-sub-title">Detalle hospitalización:</div><div class="p-fval">${d.hospDetalle}</div></div>`;
+    html += `</div>`;
+  }
+
+  if(d.motor1_notas||d.motor2_notas||d.motor3_notas||d.motor4_notas||d.motorObs){
+    html += `<div class="p-section"><div class="p-section-title">IV. Desarrollo motor</div>`;
+    if(d.motor1_notas) html += `<div class="p-sub"><div class="p-sub-title">Sostén cefálico:</div><div class="p-fval">${d.motor1_notas}</div></div>`;
+    if(d.motor2_notas) html += `<div class="p-sub"><div class="p-sub-title">Sedestación:</div><div class="p-fval">${d.motor2_notas}</div></div>`;
+    if(d.motor3_notas) html += `<div class="p-sub"><div class="p-sub-title">Gateo:</div><div class="p-fval">${d.motor3_notas}</div></div>`;
+    if(d.motor4_notas) html += `<div class="p-sub"><div class="p-sub-title">Marcha:</div><div class="p-fval">${d.motor4_notas}</div></div>`;
+    if(d.motorObs) html += `<div class="p-sub"><div class="p-sub-title">Observaciones:</div><div class="p-fval">${d.motorObs}</div></div>`;
+    html += `</div>`;
+  }
+
+  html += `<div class="p-section"><div class="p-section-title">V. Desarrollo del lenguaje y comunicación</div>`;
+  if(d.leng1_notas) html += `<div class="p-sub"><div class="p-sub-title">Balbuceo:</div><div class="p-fval">${d.leng1_notas}</div></div>`;
+  if(d.leng2_notas) html += `<div class="p-sub"><div class="p-sub-title">Primeras palabras:</div><div class="p-fval">${d.leng2_notas}</div></div>`;
+  if(d.leng3_notas) html += `<div class="p-sub"><div class="p-sub-title">Frases:</div><div class="p-fval">${d.leng3_notas}</div></div>`;
+  if(rd('vocabulario')) html += `<div class="p-sub"><span class="p-flabel">Vocabulario:</span> <span class="p-fval">${rd('vocabulario')}</span></div>`;
+  if(rd('inteligibilidad')) html += `<div class="p-sub"><span class="p-flabel">Inteligibilidad:</span> <span class="p-fval">${rd('inteligibilidad')}</span></div>`;
+  if(d.lengObs) html += `<div class="p-sub"><div class="p-sub-title">Observaciones:</div><div class="p-fval">${d.lengObs}</div></div>`;
+  html += `</div>`;
+
+  const filasTAR = resumenTAR();
+  if(d.tar_no_aplica){
+    html += `<div class="p-section"><div class="p-section-title">TAR — Test de Articulación a la Repetición</div><div class="p-fval" style="font-style:italic">No aplica para este paciente (criterio profesional).</div></div>`;
+  } else if(filasTAR.length){
+    html += `<div class="p-section"><div class="p-section-title">TAR — Test de Articulación a la Repetición</div>`;
+    html += `<div class="p-sub" style="margin-left:0">${filasTAR.map(f=>`<div style="margin-bottom:6px"><span class="p-flabel">/${f.fonema}/</span> <span class="p-fval">"${f.palabra}" → dijo "${f.produccion||'—'}"${f.errores?` (${f.errores})`:''}</span></div>`).join('')}</div>`;
+    html += `</div>`;
+  }
+
+  const marcados = (pairs) => pairs.filter(([id])=>d[id]).map(([,label])=>label).join(', ');
+  const lactancia = marcados([['lact_materna','Materna exclusiva'],['lact_mixta','Mixta'],['lact_formula','Fórmula']]);
+  const alimActual = marcados([['alim_todo','Come de todo'],['alim_select','Selectivo'],['alim_papilla','Solo papillas']]);
+  const dificultadesAlim = marcados([['dif1','Masticación lenta'],['dif2','Escape de saliva'],['dif3','Atragantamientos frecuentes'],['dif4','Rechazo texturas'],['dif5','Tos al comer']]);
+  if(lactancia||d.durLact||rd('succion')||d.succDetalle||alimActual||dificultadesAlim||d.alimObs){
+    html += `<div class="p-section"><div class="p-section-title">VI. Alimentación y deglución</div>`;
+    if(lactancia) html += `<div class="p-sub"><span class="p-flabel">Lactancia:</span> <span class="p-fval">${lactancia}</span></div>`;
+    if(d.durLact) html += `<div class="p-sub"><span class="p-flabel">Duración lactancia:</span> <span class="p-fval">${d.durLact}</span></div>`;
+    if(rd('succion')) html += `<div class="p-sub"><span class="p-flabel">Succión:</span> <span class="p-fval">${rd('succion')}</span></div>`;
+    if(d.succDetalle) html += `<div class="p-sub"><div class="p-sub-title">Detalle succión:</div><div class="p-fval">${d.succDetalle}</div></div>`;
+    if(alimActual) html += `<div class="p-sub"><span class="p-flabel">Alimentación actual:</span> <span class="p-fval">${alimActual}</span></div>`;
+    if(dificultadesAlim) html += `<div class="p-sub"><span class="p-flabel">Dificultades al comer:</span> <span class="p-fval">${dificultadesAlim}</span></div>`;
+    if(d.alimObs) html += `<div class="p-sub"><div class="p-sub-title">Observaciones:</div><div class="p-fval">${d.alimObs}</div></div>`;
+    html += `</div>`;
+  }
+
+  if(d.visual_notas||d.respNombre_notas||d.senala_notas||d.juego_notas||d.pares_notas||d.socObs){
+    html += `<div class="p-section"><div class="p-section-title">VII. Desarrollo sociocomunicativo</div>`;
+    if(d.visual_notas) html += `<div class="p-sub"><div class="p-sub-title">Contacto visual:</div><div class="p-fval">${d.visual_notas}</div></div>`;
+    if(d.respNombre_notas) html += `<div class="p-sub"><div class="p-sub-title">Respuesta al nombre:</div><div class="p-fval">${d.respNombre_notas}</div></div>`;
+    if(d.senala_notas) html += `<div class="p-sub"><div class="p-sub-title">Señalamiento:</div><div class="p-fval">${d.senala_notas}</div></div>`;
+    if(d.juego_notas) html += `<div class="p-sub"><div class="p-sub-title">Juego simbólico:</div><div class="p-fval">${d.juego_notas}</div></div>`;
+    if(d.pares_notas) html += `<div class="p-sub"><div class="p-sub-title">Interacción con pares:</div><div class="p-fval">${d.pares_notas}</div></div>`;
+    if(d.socObs) html += `<div class="p-sub"><div class="p-sub-title">Observaciones:</div><div class="p-fval">${d.socObs}</div></div>`;
+    html += `</div>`;
+  }
+
+  const casbyMarcado = ['casby1_a','casby1_b','casby1_c','casby2_a','casby2_b','casby2_c','casby3_a','casby3_b','casby1_notas','casby2_notas','casby3_notas','casby4_notas','casby5_notas'].some(k=>d[k]) || rd('casby4_agente') || rd('casby4_instrumento') || rd('casby5_esquema') || d.casby_notas;
+  if(d.casby_no_aplica){
+    html += `<div class="p-section"><div class="p-section-title">Escala de juego (CASBY)</div><div class="p-fval" style="font-style:italic">No aplica para este paciente (criterio profesional).</div></div>`;
+  } else if(casbyMarcado){
+    html += `<div class="p-section"><div class="p-section-title">Escala de juego (CASBY)</div>`;
+    if(d.casby1_notas) html += `<div class="p-sub"><div class="p-sub-title">I. Sensoriomotor - exploratorio:</div><div class="p-fval">${d.casby1_notas}</div></div>`;
+    if(d.casby2_notas) html += `<div class="p-sub"><div class="p-sub-title">II. Relacional - no funcional:</div><div class="p-fval">${d.casby2_notas}</div></div>`;
+    if(d.casby3_notas) html += `<div class="p-sub"><div class="p-sub-title">III. Funcional - convencional:</div><div class="p-fval">${d.casby3_notas}</div></div>`;
+    if(rd('casby4_agente')) html += `<div class="p-sub"><span class="p-flabel">IV. Simbólico - agente:</span> <span class="p-fval">${rd('casby4_agente')}</span></div>`;
+    if(rd('casby4_instrumento')) html += `<div class="p-sub"><span class="p-flabel">IV. Simbólico - instrumento:</span> <span class="p-fval">${rd('casby4_instrumento')}</span></div>`;
+    if(d.casby4_notas) html += `<div class="p-sub"><div class="p-sub-title">Notas nivel simbólico:</div><div class="p-fval">${d.casby4_notas}</div></div>`;
+    if(rd('casby5_esquema')) html += `<div class="p-sub"><span class="p-flabel">V. Esquema:</span> <span class="p-fval">${rd('casby5_esquema')}</span></div>`;
+    if(d.casby5_notas) html += `<div class="p-sub"><div class="p-sub-title">Notas del esquema:</div><div class="p-fval">${d.casby5_notas}</div></div>`;
+    if(d.casby_notas) html += `<div class="p-sub"><div class="p-sub-title">Observaciones generales:</div><div class="p-fval">${d.casby_notas}</div></div>`;
+    html += `</div>`;
+  }
+
+  if(rd('otitis')||rd('auditivo')||d.audDetalle||d.diagDetalle||rd('medicamentos')||d.medDetalle||d.terDetalle){
+    html += `<div class="p-section"><div class="p-section-title">VIII. Antecedentes médicos</div>`;
+    if(rd('otitis')) html += `<div class="p-sub"><span class="p-flabel">Otitis:</span> <span class="p-fval">${rd('otitis')}</span></div>`;
+    if(rd('auditivo')) html += `<div class="p-sub"><span class="p-flabel">Evaluación auditiva:</span> <span class="p-fval">${rd('auditivo')}</span></div>`;
+    if(d.audDetalle) html += `<div class="p-sub"><div class="p-sub-title">Detalle auditivo:</div><div class="p-fval">${d.audDetalle}</div></div>`;
+    if(d.diagDetalle) html += `<div class="p-sub"><span class="p-flabel">Diagnósticos:</span> <span class="p-fval">${d.diagDetalle}</span></div>`;
+    if(rd('medicamentos')) html += `<div class="p-sub"><span class="p-flabel">Medicamentos actuales:</span> <span class="p-fval">${rd('medicamentos')}</span></div>`;
+    if(d.medDetalle) html += `<div class="p-sub"><span class="p-flabel">Detalle medicamentos:</span> <span class="p-fval">${d.medDetalle}</span></div>`;
+    if(d.terDetalle) html += `<div class="p-sub"><span class="p-flabel">Terapias:</span> <span class="p-fval">${d.terDetalle}</span></div>`;
+    html += `</div>`;
+  }
+
+  const idiomas = marcados([['idioma_esp','Español'],['idioma_otro','Otro idioma']]);
+  if(rd('escolaridad')||d.nombreEscuela||rd('tipoEsc')||d.adaptEsc||d.obsEscuela||rd('antFam')||d.famDetalle||d.composFam||idiomas){
+    html += `<div class="p-section"><div class="p-section-title">IX. Escolaridad y antecedentes familiares</div>`;
+    if(rd('escolaridad')) html += `<div class="p-sub"><span class="p-flabel">Asiste a:</span> <span class="p-fval">${rd('escolaridad')}</span></div>`;
+    if(d.nombreEscuela) html += `<div class="p-sub"><span class="p-flabel">Establecimiento:</span> <span class="p-fval">${d.nombreEscuela}</span></div>`;
+    if(rd('tipoEsc')) html += `<div class="p-sub"><span class="p-flabel">Tipo de educación:</span> <span class="p-fval">${rd('tipoEsc')}</span></div>`;
+    if(d.adaptEsc) html += `<div class="p-sub"><div class="p-sub-title">Adaptación escolar:</div><div class="p-fval">${d.adaptEsc}</div></div>`;
+    if(d.obsEscuela) html += `<div class="p-sub"><div class="p-sub-title">Observaciones del establecimiento:</div><div class="p-fval">${d.obsEscuela}</div></div>`;
+    if(rd('antFam')) html += `<div class="p-sub"><span class="p-flabel">Antecedentes familiares de lenguaje:</span> <span class="p-fval">${rd('antFam')}</span></div>`;
+    if(d.famDetalle) html += `<div class="p-sub"><div class="p-sub-title">Detalle antecedentes:</div><div class="p-fval">${d.famDetalle}</div></div>`;
+    if(d.composFam) html += `<div class="p-sub"><div class="p-sub-title">Composición familiar:</div><div class="p-fval">${d.composFam}</div></div>`;
+    if(idiomas) html += `<div class="p-sub"><span class="p-flabel">Idiomas en casa:</span> <span class="p-fval">${idiomas}${d.otroIdioma?' ('+d.otroIdioma+')':''}</span></div>`;
+    html += `</div>`;
+  }
+
+  if(d.impresion||d.planAccion||d.obsFinal){
+    html += `<div class="p-section"><div class="p-section-title">X. Impresión clínica y plan</div>`;
+    if(d.obsFinal) html += `<div class="p-sub"><div class="p-sub-title">Observaciones adicionales:</div><div class="p-fval">${d.obsFinal}</div></div>`;
+    if(d.impresion) html += `<div class="p-sub"><div class="p-sub-title">Impresión diagnóstica:</div><div class="p-fval">${d.impresion}</div></div>`;
+    if(d.planAccion) html += `<div class="p-sub"><div class="p-sub-title">Plan de acción:</div><div class="p-fval">${d.planAccion}</div></div>`;
+    html += `</div>`;
+  }
+
+  html += `<div class="p-footer">Informe realizado por: ${evaluador}${registro?`<br>Registro profesional: ${registro}`:''}<div class="p-confid">Documento clínico confidencial · Uso exclusivo del profesional tratante y la familia</div></div>`;
+  return html;
+}
+
+window.addEventListener('error', (e)=>{
+  console.error('Error capturado:', e.error || e.message);
+  toast('Hubo un problema inesperado — si vuelve a pasar, avísale a soporte con lo que hacías justo antes','err');
+});
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  aplicarTema(localStorage.getItem(THEME_KEY) || 'teal');
+  document.getElementById('fechaEval').value = new Date().toISOString().split('T')[0];
+  generarTAR();
+  renderLista();
+  actualizarProgreso();
+  actualizarEstadoIA();
+  if(!localStorage.getItem(GUIA_KEY)) abrirGuia();
+});
+</script>
+</body>
+</html>
